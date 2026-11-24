@@ -86,6 +86,12 @@
 
 /* Corps, rapport, livre */
 
+.sligo-publication__read .tableofcontents {
+  flex-basis: 14rem;
+  flex-grow: 1;
+  max-inline-size: 18rem;
+}
+
 .publication__body {
   max-width: 68ch;
   margin-block: 1.5rem 3rem;

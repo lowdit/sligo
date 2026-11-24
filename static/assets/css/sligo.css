@@ -228,6 +228,40 @@
   .sligo-statement__note { max-width: 50ch; color: var(--sligo-muted); font-size: .7em; }
   .sligo-statement__accent { font-size: 1.2em; color: var(--sligo-violet); }
 
+  /* FLUX — une chaîne orientée, pas une grille de cartes. */
+  .sligo-flux { width: min(90vw, 100rem); display: grid; align-items: stretch; gap: clamp(.5rem, 1.5vw, 1.5rem); }
+  .sligo-flux__step { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: .6rem; padding: clamp(1rem, 2.2vh, 2rem) clamp(.8rem, 1.8vw, 1.8rem); border: 1px solid var(--sligo-line); border-top: .28rem solid var(--sligo-violet); border-radius: var(--sligo-radius); background: #fff; color: var(--sligo-ink); text-align: left; }
+  .sligo-flux__step h2 { margin: 0; font-size: clamp(1.1rem, 2vw, 1.8rem); line-height: 1.1; }
+  .sligo-flux__text { font-size: clamp(.9rem, 1.35vw, 1.1rem); line-height: 1.4; color: var(--sligo-muted); }
+  .sligo-flux__text p { margin-block: .25em; }
+  .sligo-flux__eyebrow { color: var(--sligo-violet); font: 700 .62em/1.2 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+  .sligo-flux__step + .sligo-flux__step::before {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    left: calc(-1 * clamp(.5rem, 1.5vw, 1.5rem) - .35rem);
+    transform: translate(-50%, -50%);
+    font-size: clamp(1rem, 2vw, 1.7rem);
+    line-height: 1;
+    color: var(--sligo-violet);
+    opacity: .75;
+  }
+
+  /* BARRES — des largeurs comparables, pas un camembert. */
+  .sligo-barres { width: min(88vw, 64rem); display: grid; gap: clamp(1rem, 3vh, 2rem); }
+  .sligo-barre__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .45rem; }
+  .sligo-barre__label { font-size: clamp(1rem, 1.9vw, 1.45rem); font-weight: 600; }
+  .sligo-barre__value { font-size: clamp(1.2rem, 2.4vw, 2rem); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .sligo-barre__track { height: clamp(.55rem, 1.4vh, .9rem); overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--sligo-ink) 10%, transparent); }
+  .sligo-barre__fill { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--sligo-violet); transition: width .9s cubic-bezier(.22, .61, .36, 1); }
+  .sligo-barre.visible .sligo-barre__fill { width: var(--sligo-barre-value); }
+  .sligo-barre__note { display: block; margin-top: .4rem; color: var(--sligo-muted); font-size: .75em; }
+
+  /* MARK — l'accent se dessine sous le mot, sans surligneur fluo. */
+  .sligo-slide mark { position: relative; z-index: 0; background: none; color: inherit; font-weight: inherit; }
+  .sligo-slide mark::after { content: ""; position: absolute; z-index: -1; left: -.08em; right: -.08em; bottom: .04em; height: .38em; border-radius: .1em; background: color-mix(in srgb, currentColor 26%, transparent); transform: scaleX(0); transform-origin: left center; transition: transform .55s ease .2s; }
+  .sligo-slide.present mark::after { transform: scaleX(1); }
+
   /* CARDS — apparition successive assumée. */
   .sligo-cards { width: min(88vw, 78rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); align-items: stretch; }
   .sligo-card {
@@ -459,6 +493,26 @@ body.sligo-reader .reveal .fragment {
   transform: none !important;
 }
 
+/* Flux : à plat, la chaîne se lit de haut en bas. */
+body.sligo-reader .sligo-flux {
+  width: 100%;
+  grid-template-columns: 1fr !important;
+}
+
+body.sligo-reader .sligo-flux__step + .sligo-flux__step::before {
+  content: "↓";
+  top: calc(-1 * clamp(.5rem, 1.5vw, 1.5rem) - .2rem);
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+body.sligo-reader .sligo-barres { width: 100%; }
+
+body.sligo-reader .sligo-barre__fill {
+  width: var(--sligo-barre-value);
+  transition: none;
+}
+
 /* Radial : la disposition circulaire n'a pas de sens à 320 px. */
 body.sligo-reader .sligo-radial {
   width: 100%;
@@ -495,6 +549,8 @@ body.sligo-reader .sligo-radial__item small {
 
 @media (prefers-reduced-motion: reduce) {
   .reveal .fragment, .reveal .sligo-statement__text { transition: none !important; animation: none !important; }
+  .sligo-barre__fill { transition: none !important; }
+  .sligo-slide mark::after { transition: none !important; transform: scaleX(1); }
 }
 
 /* RADIAL — composition organisationnelle en HTML/CSS, sans SVG ni JS. */
@@ -573,6 +629,16 @@ body.sligo-reader .sligo-radial__item small {
   .sligo-radial { --sligo-radial-radius: min(26vh, 25vw); height: 70vh; }
   .sligo-radial__item { width: 8rem; min-height: 8rem; padding: .7rem; }
   .sligo-action-map { grid-template-columns: 1fr; }
+
+  /* Flux vertical et barres pleine largeur sur petit écran. */
+  .sligo-flux { grid-template-columns: 1fr !important; gap: 1.6rem; }
+  .sligo-flux__step + .sligo-flux__step::before {
+    content: "↓";
+    top: -.9rem;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .sligo-barres { width: 100%; }
 }
 
 /* ZONE D'OVERRIDES — hors layers, chargeur du thème.
@@ -595,23 +661,22 @@ body[class*="sligo-display-"] .sligo-title--fit {
 /* Badge identitaire de couverture — orateur · événement · date. */
 .sligo-cover__badge {
   position: absolute;
-  right: clamp(1.5rem, 6vw, 5rem);
-  bottom: clamp(1.5rem, 7vh, 4.5rem);
-  min-width: 11.5rem;
-  padding: 1.6rem 1.2rem;
+  right: clamp(1rem, 4vw, 3rem);
+  bottom: clamp(1rem, 5vh, 3rem);
+  max-width: 15rem;
+  padding: .7rem 1rem;
   display: grid;
-  gap: .25rem;
-  place-content: center;
-  justify-items: center;
-  text-align: center;
-  border-radius: 50%;
-  aspect-ratio: 1;
-  background: rgb(255 255 255 / .08);
-  border: 1px solid rgb(255 255 255 / .3);
+  gap: .15rem;
+  justify-items: start;
+  text-align: left;
+  border-radius: var(--sligo-radius);
+  background: rgb(255 255 255 / .06);
+  border: 1px solid rgb(255 255 255 / .22);
+  backdrop-filter: blur(6px);
 }
-.sligo-cover__badge strong { font-size: .72rem; line-height: 1.15; max-width: 14ch; }
-.sligo-cover__badge span { font-size: .58rem; opacity: .85; line-height: 1.15; }
+.sligo-cover__badge strong { font-size: .62rem; line-height: 1.15; max-width: 22ch; letter-spacing: .04em; text-transform: uppercase; }
+.sligo-cover__badge span { font-size: .52rem; opacity: .75; line-height: 1.15; }
 @media (max-width: 900px) {
-  .sligo-cover__badge { position: static; margin-top: 2rem; }
+  .sligo-cover__badge { position: static; margin-top: 1.5rem; justify-items: center; text-align: center; }
   .sligo-cover { align-content: center; }
 }
