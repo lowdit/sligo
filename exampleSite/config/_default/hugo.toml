@@ -2,9 +2,9 @@ baseURL = ""
 title = "Sligo"
 defaultContentLanguage = "fr"
 
-# Dev/`hugo server` : thèmes résolus en local via `themes/` (symlinks).
-# La prod utilise `config/production/hugo.toml` (modules GitHub).
-theme = ["minigo", "sligo"]
+# Modules résolus sur les dépôts locaux par bin/hugo.work (aussi pour hugo server).
+# La prod (config/production) garde les versions épinglées par go.mod.
+theme = ["github.com/lowdit/minigo", "github.com/lowdit/sligo"]
 
 [params.lowdit]
   logo = "logos/sligo.png"
@@ -46,3 +46,7 @@ theme = ["minigo", "sligo"]
 
 [markup.goldmark.renderer]
   unsafe = true
+
+[module]
+  # Espace de travail local : minigo, lowdit-kit et les modules du disque.
+  workspace = "../../bin/hugo.work"
