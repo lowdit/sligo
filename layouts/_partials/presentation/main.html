@@ -64,6 +64,19 @@
   {{- with .File -}}{{- $path = path.Dir .Path -}}{{- end -}}
   {{- $slides := .Params.slides -}}
   {{- $collection := union ($.Parent.Resources.ByType "image") ($.Resources.ByType "image") -}}
+  {{- /* Régie : heure de début, durée totale (minutes), durées par slide (secondes). */ -}}
+  {{- $heure := .Params.heure | default "" -}}
+  {{- $startMinutes := -1 -}}
+  {{- if $heure -}}
+    {{- $parts := split $heure ":" -}}
+    {{- if ge (len $parts) 2 -}}{{- $startMinutes = add (mul (int (index $parts 0)) 60) (int (index $parts 1)) -}}{{- end -}}
+  {{- end -}}
+  {{- $deckDuree := int (.Params.duree | default 0) -}}
+  {{- $content := $slides.content | default (slice) -}}
+  {{- $count := len $content -}}
+  {{- $defaultTiming := 0 -}}
+  {{- if and (gt $deckDuree 0) (gt $count 0) -}}{{- $defaultTiming = div (mul $deckDuree 60) $count -}}{{- end -}}
+  {{- $cumul := $defaultTiming -}}
 
   {{ if reflect.IsSlice .Params.slides }}
     <div data-body-style="background: #222; color: #fff;">
@@ -76,9 +89,9 @@
     {{- end }}
     <script defer src="{{ "assets/js/bigSlide.js" | relURL }}"></script>
   {{ else }}
-    <div class="reveal deck1">
+    <div class="reveal deck1"{{ if gt $defaultTiming 0 }} data-sligo-default-timing="{{ $defaultTiming }}"{{ end }}>
       <div class="slides absolute">
-        <section data-background-color="{{ or $t.cover (index $preset "cover") (default "#151d34" .Params.theme.ink) }}"{{ with .Params.image }} data-background-image="/{{ $path }}/images/{{ trim . " " }}"{{ end }} class="dark sligo-cover flex">
+        <section data-background-color="{{ or $t.cover (index $preset "cover") (default "#151d34" .Params.theme.ink) }}"{{ with .Params.image }}{{ $cover := trim . " " }}{{ $src := printf "%s%s/images/%s" $.Site.BaseURL $path $cover }}{{ with resources.Get (printf "images/demo/%s" $cover) }}{{ $src = .RelPermalink }}{{ end }} data-background-image="{{ $src }}"{{ end }} class="dark sligo-cover flex">
           <h1>{{ if .Params.subtitle }}{{ .Params.subtitle | markdownify }}{{ else }}{{ .Title }}{{ end }}</h1>
           {{- if or .Params.event .Params.date }}
           <div class="sligo-cover__badge">
@@ -87,9 +100,22 @@
             {{- with .Params.date }}<span>{{ dateFormat "02 · 01 · 2006" . }}</span>{{ end -}}
           </div>
           {{- end }}
+          {{- if or .Params.notes (ge $startMinutes 0) -}}
+          <aside class="notes">
+            {{- if ge $startMinutes 0 -}}<p style="font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#777;margin:0 0 8px">Début prévu {{ printf "%02d:%02d" (div $startMinutes 60) (mod $startMinutes 60) }}</p>{{- end -}}
+            {{- with .Params.notes }}{{ . | markdownify }}{{ end -}}
+          </aside>
+          {{- end }}
         </section>
         {{- $titlepart := "" }}
         {{- range $key, $value := $slides.content -}}
+          {{- $duree := int ($value.duree | default 0) -}}
+          {{- $step := cond (gt $duree 0) $duree $defaultTiming -}}
+          {{- $startLabel := "" -}}
+          {{- if and (ge $startMinutes 0) (or (gt $defaultTiming 0) (gt $duree 0)) -}}
+            {{- $t := add $startMinutes (div $cumul 60) -}}
+            {{- $startLabel = printf "%02d:%02d" (div $t 60) (mod $t 60) -}}
+          {{- end -}}
           {{- $bgColor := "" -}}
           {{- with $value.backgroundColor }}{{ $bgColor = . }}{{ end -}}
           {{- if not $bgColor }}
@@ -104,10 +130,20 @@
             {{- with $value.transition }} data-transition="{{ . }}"{{ end -}}
             {{- with $value.backgroundTransition }} data-background-transition="{{ . }}"{{ end -}}
             {{- with $value.autoAnimate }} data-auto-animate="true"{{ end -}}
+            {{- with $duree }} data-timing="{{ . }}"{{ end -}}
           > 
             {{- if .part }}{{ $titlepart = .part }}{{ end }}
             {{ partial "presentation/slides" (dict "context" $ "value" $value "key" $key "slides" $slides.content "path" $path "collection" $collection "titlepart" $titlepart) }}
+            {{- if or $value.notes (gt $duree 0) $startLabel -}}
+            <aside class="notes">
+              {{- if or (gt $duree 0) $startLabel -}}
+              <p style="font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#777;margin:0 0 8px">{{ with $duree }}{{ . }} s{{ end }}{{ if and (gt $duree 0) $startLabel }} · {{ end }}{{ with $startLabel }}début prévu {{ . }}{{ end }}</p>
+              {{- end -}}
+              {{- with $value.notes }}{{ . | markdownify }}{{ end -}}
+            </aside>
+            {{- end -}}
           </section>
+          {{- $cumul = add $cumul $step -}}
         {{- end -}}
       </div>
     </div>

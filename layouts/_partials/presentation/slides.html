@@ -138,6 +138,41 @@
     <span class="sligo-statement__accent" aria-hidden="true">✦</span>
   </div>
 
+{{- else if $slide.flux -}}
+  {{- with $slidetitle }}<div class="sligo-recall">{{ . | markdownify | safeHTML }}</div>{{ end -}}
+  <div class="sligo-flux" style="grid-template-columns: repeat({{ len $slide.flux }}, minmax(0, 1fr));">
+    {{- range $item := $slide.flux -}}
+      <article class="sligo-flux__step fragment">
+        {{- if reflect.IsMap $item -}}
+          {{- with $item.eyebrow }}<small class="sligo-flux__eyebrow">{{ . | markdownify | safeHTML }}</small>{{ end -}}
+          {{- with $item.title }}<h2>{{ . | markdownify | safeHTML }}</h2>{{ end -}}
+          {{- with $item.texte }}<div class="sligo-flux__text">{{ . | markdownify | safeHTML }}</div>{{ end -}}
+        {{- else -}}
+          <h2>{{ $item | markdownify | safeHTML }}</h2>
+        {{- end -}}
+      </article>
+    {{- end -}}
+  </div>
+
+{{- else if $slide.barres -}}
+  {{- $max := int ($slide.barresMax | default 100) -}}
+  {{- with $slidetitle }}<div class="sligo-recall">{{ . | markdownify | safeHTML }}</div>{{ end -}}
+  <div class="sligo-barres">
+    {{- range $bar := $slide.barres -}}
+      {{- $value := int ($bar.value | default 0) -}}
+      {{- $pct := 0 -}}
+      {{- if gt $max 0 -}}{{- $pct = div (mul $value 100) $max -}}{{- end -}}
+      <div class="sligo-barre fragment" data-bar-value="{{ $bar.value }}" style="--sligo-barre-value: {{ $pct }}%;">
+        <div class="sligo-barre__head">
+          <span class="sligo-barre__label">{{ $bar.label | markdownify | safeHTML }}</span>
+          <strong class="sligo-barre__value">{{ $bar.value }}{{ with $bar.suffix }}{{ . }}{{ end }}</strong>
+        </div>
+        <div class="sligo-barre__track" role="img" aria-label="{{ $bar.label | plainify }} : {{ $bar.value }}{{ with $bar.suffix }}{{ . }}{{ end }}"><span class="sligo-barre__fill"></span></div>
+        {{- with $bar.note }}<small class="sligo-barre__note">{{ . | markdownify | safeHTML }}</small>{{ end -}}
+      </div>
+    {{- end -}}
+  </div>
+
 {{- else if $slide.cards -}}
   {{- with $slidetitle }}<div class="sligo-recall">{{ . | markdownify | safeHTML }}</div>{{ end -}}
   <div class="sligo-cards">

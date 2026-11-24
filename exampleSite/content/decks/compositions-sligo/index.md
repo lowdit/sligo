@@ -46,6 +46,18 @@ slides:
           texte: "Contenu ou livrable."
         - title: "Valider"
           texte: "Recette et décision."
+    - title: "Flux — une chaîne orientée"
+      texte: "Chaque étape arrive au clic, la flèche avec elle."
+      flux:
+        - eyebrow: "01"
+          title: "Écouter"
+          texte: "Les besoins réels, pas les personas."
+        - eyebrow: "02"
+          title: "Tester"
+          texte: "Avec les personnes concernées."
+        - eyebrow: "03"
+          title: "Corriger"
+          texte: "Et documenter la décision."
     - title: "Chiffres animés"
       stats:
         - value: "42"
@@ -60,6 +72,18 @@ slides:
         value: "1 / 6"
         label: "utilisateurs concernés (exemple)"
         note: "Clé YAML : stat (singulier)"
+    - title: "Barres — comparer des largeurs"
+      barres:
+        - label: "Accessibilité numérique"
+          value: 82
+          suffix: "%"
+          note: "Objectif atteint au premier trimestre"
+        - label: "Éco-conception"
+          value: 64
+          suffix: "%"
+        - label: "Design system"
+          value: 95
+          suffix: "%"
     - part: "Contrastes"
     - title: "Compare — deux colonnes"
       compare:

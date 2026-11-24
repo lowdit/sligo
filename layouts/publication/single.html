@@ -33,10 +33,13 @@
   {{- end }}
 
   {{- if in (slice "rapport" "livre") $kind }}
-  {{ partial "elements/tableofcontent.html" . }}
+  <div class="with-sidebar sligo-publication__read">
+    {{ partial "elements/tableofcontent.html" . }}
+    <div class="publication__body doc-body">{{ .Content }}</div>
+  </div>
+  {{- else }}
+  <div class="publication__body doc-body">{{ .Content }}</div>
   {{- end }}
-
-  <div class="publication__body">{{ .Content }}</div>
 
   {{- with .Params.resources }}
   <footer class="publication__resources">

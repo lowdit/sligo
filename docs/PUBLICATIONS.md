@@ -75,6 +75,8 @@ Deux clés de front matter, sur n'importe quel deck **ou** publication à slides
 
 Démo : `exampleSite/content/decks/slides-impact/index.md` (`nuit` + `optician` + badge).
 
+> Régie d'une présentation : notes, cadence, audit visuel — voir [`REGIE-DECK.md`](REGIE-DECK.md).
+
 ## 5. Installation côté site consommateur
 
 Deux points d'attention (Hugo 0.145+ vérifié sur 0.167) :
