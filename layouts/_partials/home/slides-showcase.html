@@ -2,15 +2,17 @@
 {{- $view := partial "lowdit/resolve-view.html" . -}}
 <div class="sligo-deck-studio{{ if and $view (eq $view "deck-studio") }}{{ else }} sligo-deck-studio--plain{{ end }}">
 {{ partial "lowdit/view-styles.html" . }}
+<div class="wrapper" data-width="wide">
 <header class="minigo-hero minigo-hero--slides">
   <p class="minigo-hero__eyebrow">{{ site.Params.lowdit.homeEyebrow | default "Sligo" }}</p>
   <h1>{{ .Title }}</h1>
   {{ with .Description }}<p class="minigo-hero__lead">{{ . }}</p>{{ end }}
   {{ with .Content }}<div class="minigo-hero__intro">{{ . }}</div>{{ end }}
 </header>
+</div>
 
 {{- $sec := site.GetPage "decks" -}}
-<section class="minigo-home-section">
+<section class="minigo-home-section wrapper" data-width="wide">
   <div class="minigo-home-section__head">
     <h2>{{ i18n "home-decks-heading" | default "Présentations" }}</h2>
     <p>{{ i18n "home-decks-sub" | default "Decks prêts à projeter — accessibles, sobres, mémorables." }}</p>
@@ -18,7 +20,7 @@
   {{- with $sec -}}
     {{- $pages := where .RegularPages "File.ContentBaseName" "!=" "slides-impact" -}}
     {{- $pages = $pages.ByDate.Reverse -}}
-    <section class="catalog-grid sligo-deck-grid">
+    <section class="grid catalog-grid sligo-deck-grid" data-fit="dense">
       {{- range $i, $p := $pages -}}
         {{ partial "presentation/card-deck.html" (dict "page" $p "index" $i) }}
       {{- end -}}

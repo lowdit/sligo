@@ -2,8 +2,8 @@
    minigo/layouts/_default/baseof.html) — exampleSite sligo.
    Titrage en « Subjectivity » : la police expressive de marque, validée
    sur les slides sligo et les titres de site. Sans cet override, le
-   défaut minigo est Atkinson Hyperlegible partout (politique webperf
-   « une seule famille »). Voir brand/TYPOGRAPHIE.md. */
+   défaut Brand est Atkinson pour la lecture. Voir brand/TYPOGRAPHIE.md. */
 :root {
   --lowdit-font-display: "Subjectivity", ui-sans-serif, system-ui, sans-serif;
+  --lowdit-font-expressive: "Subjectivity", "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
 }
