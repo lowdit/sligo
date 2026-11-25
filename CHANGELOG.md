@@ -55,6 +55,8 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Corrigé
 
+- `deck-studio.css` lit les rôles du kit (`--lowdit-color-*`) au lieu de la palette
+  Lowdit : une marque déclinée s'y applique. Même rendu pour Lowdit.
 - **L'accueil affiche la vitrine des decks** : il testait l'ancien chemin
   `partials/` et montrait toujours l'ébauche.
 

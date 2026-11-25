@@ -2,21 +2,21 @@
 .lowdit--view-deck-studio,
 .sligo-deck-studio {
   --view-accent: var(--lowdit-accent-sligo);
-  --view-surface-page: var(--lowdit-cream);
+  --view-surface-page: var(--lowdit-color-background);
   --catalog-accent: var(--lowdit-accent-sligo);
 }
 
 .lowdit--view-deck-studio {
-  color: var(--lowdit-night);
-  background: var(--lowdit-cream);
+  color: var(--lowdit-color-text);
+  background: var(--lowdit-color-background);
 }
 
 .lowdit--view-deck-studio .lowdit-page-bg {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--lowdit-night) 5%, var(--lowdit-cream)) 0%,
-    var(--lowdit-cream) 35%,
-    color-mix(in srgb, var(--lowdit-accent-sligo) 10%, var(--lowdit-white)) 100%
+    color-mix(in srgb, var(--lowdit-color-text) 5%, var(--lowdit-color-background)) 0%,
+    var(--lowdit-color-background) 35%,
+    color-mix(in srgb, var(--lowdit-accent-sligo) 10%, var(--lowdit-color-surface)) 100%
   );
 }
 
@@ -31,7 +31,7 @@
 
 .lowdit--view-deck-studio .lowdit-header {
   border-bottom: 1px solid var(--lowdit-border-subtle);
-  background: color-mix(in srgb, var(--lowdit-white) 90%, var(--lowdit-cream));
+  background: color-mix(in srgb, var(--lowdit-color-surface) 90%, var(--lowdit-color-background));
 }
 
 .lowdit--view-deck-studio .lowdit-logo:hover {
@@ -67,7 +67,7 @@
 .lowdit--view-deck-studio .catalog-card,
 .sligo-deck-studio .catalog-card {
   border: 1px solid var(--lowdit-border-subtle);
-  background: var(--lowdit-white);
+  background: var(--lowdit-color-surface);
   border-radius: var(--lowdit-radius-md);
 }
 
@@ -83,8 +83,8 @@
 }
 
 .sligo-deck-studio {
-  color: var(--lowdit-night);
-  background: var(--lowdit-cream);
+  color: var(--lowdit-color-text);
+  background: var(--lowdit-color-background);
   min-height: 100%;
   padding: 0;
 }
@@ -115,5 +115,5 @@ body.lowdit--view-deck-studio .lowdit-hero::before {
 
 .lowdit--view-deck-studio,
 body.lowdit--view-deck-studio .lowdit-hero--slides {
-  --lowdit-charte-accent: var(--lowdit-violet, #5b3df5);
+  --lowdit-charte-accent: var(--lowdit-color-accent);
 }
