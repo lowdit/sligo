@@ -9,6 +9,26 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **Retiré : `content/`** (`_index.md`, `404.md`, `offline.md`, `_redirects`). Hugo monte le contenu d'un
+  thème chez chaque site qui l'importe : ces pages arrivaient chez tous les
+  consommateurs (dont un `_redirects` « tout vers 404 »).
+  Où : un site qui comptait sur l'accueil ou la page d'erreur du module.
+  Migrer : écrire `content/_index.md` dans le site ; la page introuvable vient
+  désormais du kit (`404.html`).
+- **Retiré : restes de Higo jamais appelés par sligo** :
+  `posts/{next-previous,post-meta,related,social-share,toc}`,
+  `navigations/{tags,nav-translated,breadcrumb,paginator}`,
+  `utils/{isURL,arraycount}`, `elements/content`,
+  `presentation/deck-section-gallery`, `_default/list.presentation`,
+  `_default/{list,single}.json`, `404.html`, et 40 feuilles CSS
+  (`overgo/`, `base/`, `element/`, `object/` sauf `object/publication`,
+  `styles.css`, `fonts.css`, lightbox, night-owl).
+  Où : un site qui les appelait par leur nom (le blog les reçoit de Higo).
+  Migrer : les copier dans le site ; la base CSS vient du kit (Overgo).
+- **Retiré : `assets/js/`** (Frappe Charts, highlight, van11y, lightbox, et des doublons de `static/assets/js/`) : aucun gabarit ne les charge. Les scripts des présentations restent servis depuis `static/assets/js/`.
+  Où : un site qui faisait `resources.Get "js/…"` sur ces fichiers.
+  Migrer : les copier dans `assets/js/` du site.
+- `_default/list` n'appelle plus `print/links` (partial de Higo, absent de sligo).
 - **Plus de copies de la marque dans sligo** (jetons, base, composants, vues,
   partials de coque) : elles sont servies par `lowdit-kit`.
   Où : un site qui charge sligo **sans** `lowdit-kit` ni minigo.
