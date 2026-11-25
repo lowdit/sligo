@@ -48,9 +48,15 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Ajouté
 
+- Feuille du modèle `decks` déclarée (`[params.lowdit.models.decks]`).
 - Feuille du modèle `assets/css/views/deck-studio.css`, venue de `lowdit-kit` (même
   chemin : transparent).
 - `exampleSite` fonctionne sans minigo : `theme = ["github.com/lowdit/sligo", "github.com/lowdit/lowdit-kit"]`.
+
+### Corrigé
+
+- **L'accueil affiche la vitrine des decks** : il testait l'ancien chemin
+  `partials/` et montrait toujours l'ébauche.
 
 ## v0.3.3
 

@@ -10,8 +10,7 @@ theme = ["github.com/lowdit/sligo", "github.com/lowdit/lowdit-kit"]
   logo = "logos/sligo.png"
   faviconDir = "favicons/sligo"
   socialImage = "/assets/social/twittercard-default.png"
-  siteProfile = "presentations"
-  view = "deck-studio"
+  model = "decks"
   homeEyebrow = "Présentations · studio"
 
 [[menus.main]]
