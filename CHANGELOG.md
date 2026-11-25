@@ -24,6 +24,8 @@ reçoivent les sites qui suivent `main`. Politique :
   (minigo ou higo passent devant). La coque vient du gabarit de base de `lowdit-kit`.
 - **Retiré** : `layouts/_partials/lowdit/social-meta.html`, copie : même partial servi par `lowdit-kit`.
 
+- **Retiré** : `assets/js/mermaid.min.js`, copie : servi par `lowdit-kit`.
+
 ### Ajouté
 
 - `exampleSite` fonctionne sans minigo : `theme = ["github.com/lowdit/sligo", "github.com/lowdit/lowdit-kit"]`.
