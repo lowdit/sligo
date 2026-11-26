@@ -1,6 +1,6 @@
 # Inventaire — vague 3 composition CSS (Sligo)
 
-> **Date :** 2026-11-13 · Réf. [`MIGRATION-UNIVERS-CSS.md`](../../lowdit-brand/docs/MIGRATION-UNIVERS-CSS.md).
+> **Date :** 2026-11-13 · Réf. `MIGRATION-UNIVERS-CSS.md` (retiré le 2026-11-26).
 
 ## Périmètre écran (exampleSite minigo+sligo)
 
