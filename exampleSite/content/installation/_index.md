@@ -27,8 +27,7 @@ hugo server
 theme = ["minigo", "sligo"]
 
 [params.lowdit]
-  siteProfile = "presentations"
-  view = "deck-studio"
+  model = "decks"
 ```
 
 Puis `hugo server` : vos présentations se construisent depuis `content/decks/`.
