@@ -1,11 +1,4 @@
 /* Vue deck-studio — Sligo : studio pro, fond clair Lowdit, affiches paysage */
-.lowdit--view-deck-studio,
-.sligo-deck-studio {
-  --view-accent: var(--lowdit-accent-sligo);
-  --view-surface-page: var(--lowdit-color-background);
-  --catalog-accent: var(--lowdit-accent-sligo);
-}
-
 .lowdit--view-deck-studio {
   color: var(--lowdit-color-text);
   background: var(--lowdit-color-background);
@@ -30,7 +23,7 @@
 }
 
 .lowdit--view-deck-studio .lowdit-header {
-  border-bottom: 1px solid var(--lowdit-border-subtle);
+  border-bottom: 1px solid var(--lowdit-color-line);
   background: color-mix(in srgb, var(--lowdit-color-surface) 90%, var(--lowdit-color-background));
 }
 
@@ -66,7 +59,7 @@
 
 .lowdit--view-deck-studio .catalog-card,
 .sligo-deck-studio .catalog-card {
-  border: 1px solid var(--lowdit-border-subtle);
+  border: 1px solid var(--lowdit-color-line);
   background: var(--lowdit-color-surface);
   border-radius: var(--lowdit-radius-md);
 }
@@ -79,7 +72,7 @@
 .lowdit--view-deck-studio .catalog-card:hover,
 .sligo-deck-studio .catalog-card:hover {
   box-shadow: var(--lowdit-shadow-md);
-  border-color: color-mix(in srgb, var(--lowdit-accent-sligo) 35%, var(--lowdit-border-subtle));
+  border-color: color-mix(in srgb, var(--lowdit-accent-sligo) 35%, var(--lowdit-color-line));
 }
 
 .sligo-deck-studio {
@@ -113,7 +106,3 @@ body.lowdit--view-deck-studio .lowdit-hero::before {
   display: none;
 }
 
-.lowdit--view-deck-studio,
-body.lowdit--view-deck-studio .lowdit-hero--slides {
-  --lowdit-charte-accent: var(--lowdit-color-accent);
-}
