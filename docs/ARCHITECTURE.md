@@ -182,7 +182,7 @@ Sligo couvre la **séance** (slides, `quiz` interactifs). **Repogo** couvre les 
 
 **Site surtout présentations** (ex. **prez-generator**) : `theme = ["sligo"]` — Sligo fait **coque + slides** (accueil cartes via `presentation/card-deck.html`), sans Minigo ni Higo. Liste section : `layout: list.decks` sur `_index.md` de section.
 
-Sites **mixtes** (cours PDF + slides, dossiers AO) : une coque (Higo / Minigo) + Sligo + Repogo empilés ; accueil souvent **hub sur mesure** — voir `lowdit-brand/docs/UNIVERS-COMPOSITION-SITES.md`.
+Sites **mixtes** (cours PDF + slides, dossiers AO) : une coque (Higo / Minigo) + Sligo + Repogo empilés ; accueil souvent **hub sur mesure** — voir `lowdit-brand/docs/UNIVERS-COMPOSITION-SITES.md` (retiré le 2026-11-26).
 
 ## Publications et déclinaisons
 
