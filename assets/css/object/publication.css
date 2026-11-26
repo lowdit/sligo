@@ -20,7 +20,7 @@
   letter-spacing: .09em;
   font-size: .8rem;
   font-weight: 700;
-  color: #4631d4;
+  color: var(--lowdit-accent-sligo);
 }
 
 .publication__hero h1 {
@@ -33,12 +33,12 @@
   margin: 0 0 .8em;
   font-size: clamp(1.05rem, 2vw, 1.35rem);
   line-height: 1.35;
-  color: #657083;
+  color: var(--lowdit-color-text-subtle);
 }
 
 .publication__meta {
   margin: 0;
-  color: #657083;
+  color: var(--lowdit-color-text-subtle);
   font-size: .9rem;
 }
 
@@ -47,17 +47,17 @@
 .publication__deck {
   display: inline-block;
   padding: .55em 1.3em;
-  border: 2px solid #4631d4;
+  border: 2px solid var(--lowdit-accent-sligo);
   border-radius: 999px;
-  color: #4631d4;
+  color: var(--lowdit-accent-sligo);
   font-weight: 700;
   text-decoration: none;
 }
 
 .publication__deck:hover,
 .publication__deck:focus-visible {
-  background: #4631d4;
-  color: #fff;
+  background: var(--lowdit-accent-sligo);
+  color: var(--lowdit-color-action-foreground);
 }
 
 /* À retenir (synthèse) */
@@ -65,8 +65,8 @@
 .publication__points {
   margin-block: 2rem;
   padding: 1.4rem 1.6rem;
-  border: 2px solid #151d34;
-  background: #f7f6f2;
+  border: 2px solid var(--lowdit-color-text);
+  background: var(--lowdit-color-background);
   max-width: 68ch;
 }
 
@@ -111,7 +111,7 @@
   max-width: 68ch;
   margin-block: 3rem;
   padding-top: 1.4rem;
-  border-top: 2px solid #151d34;
+  border-top: 2px solid var(--lowdit-color-text);
 }
 
 .publication__resources h2 { font-size: 1.1rem; }
@@ -127,8 +127,8 @@
   padding: .35em 1em;
   border-radius: 999px;
   border: 1px solid rgb(70 49 212 / .35);
-  background: #fff;
-  color: #2a1f8c;
+  background: var(--lowdit-color-surface);
+  color: var(--lowdit-accent-sligo);
   font-size: .85rem;
   font-weight: 600;
   text-decoration: none;
@@ -136,9 +136,9 @@
 
 .publication__role:hover,
 .publication__role:focus-visible {
-  background: #4631d4;
-  border-color: #4631d4;
-  color: #fff;
+  background: var(--lowdit-accent-sligo);
+  border-color: var(--lowdit-accent-sligo);
+  color: var(--lowdit-color-action-foreground);
 }
 
 /* --- Listes (index publications, rôles) --- */
@@ -159,7 +159,7 @@
 .publication-group__lead {
   margin: 0 0 1rem;
   max-width: 62ch;
-  color: #4a5568;
+  color: var(--lowdit-color-text-muted);
   font-size: .95rem;
   line-height: 1.45;
 }
@@ -168,7 +168,7 @@
   padding: 1.25rem 1.35rem 1.5rem;
   border: 1px solid rgb(21 29 52 / .12);
   border-radius: .65rem;
-  background: #fff;
+  background: var(--lowdit-color-surface);
   box-shadow: 0 .25rem .75rem rgb(21 29 52 / .04);
 }
 
@@ -186,7 +186,7 @@
   padding: 1.25rem;
   border: 1px solid rgb(21 29 52 / .12);
   border-radius: .45rem;
-  background: #f7f6f2;
+  background: var(--lowdit-color-background);
   box-shadow: none;
 }
 
@@ -200,11 +200,11 @@
 
 .publication-card__link h3 { margin: 0 0 .25em; }
 
-.publication-card__link p { margin: 0; color: #657083; }
+.publication-card__link p { margin: 0; color: var(--lowdit-color-text-subtle); }
 
 .publication-card__meta {
   margin-block-start: auto;
-  color: #657083;
+  color: var(--lowdit-color-text-subtle);
   font-size: .85rem;
 }
 
@@ -218,7 +218,7 @@
   max-width: 72rem;
   margin-inline: auto;
   padding-inline: clamp(1rem, 4vw, 3rem);
-  color: #657083;
+  color: var(--lowdit-color-text-subtle);
 }
 
 /* Livre — impression : un chapitre par page. */
