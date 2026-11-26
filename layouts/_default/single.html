@@ -4,12 +4,12 @@
     <article class="content-grid">
       <div class="section-header section-line section-background {{ if ne .Section "expertise" "products" }}full-width{{ end }}">
         {{ if ne .Section "expertise" "products" }}
-          {{ partial "elements/images-background.html" (dict "image" "/images/hero-content.jpg" "class" "section-header") }}
+          {{ partial "lowdit/image-background.html" (dict "image" "/images/hero-content.jpg" "class" "section-header") }}
         {{ end }}
         <div class="grid grid-2 grid-gap-none align-items">
           {{- if eq .Section "expertise" "products" }}
           <div>
-            {{ partial "elements/images.html" (dict "image" .Params.image "title" "" "alt" "" "class" "cover") | replaceRE "<link rel='preload' as='image' srcset='" "<link rel='preload' as='image' imagesrcset='" | safeHTML }}
+            {{ partial "lowdit/image.html" (dict "src" .Params.image "alt" "" "class" "cover" "page" .) }}
           </div>
           {{ end -}}
           <div class="wrapper padding-block pl-4">
@@ -39,7 +39,7 @@
       </section>
       {{/*
       <hr class="divider">
-      {{ partial "navigations/nav-prevnext.html" . }}
+      {{ partial "components/previous-next.html" . }}
       */}}
     </article>
   {{- end -}}

@@ -2,7 +2,7 @@
   <section class="page-header">
     <h1 class="page-header-title">{{ .Title }}</h1>
     {{ with .Description }}<p class="page-header-desc">{{ . | markdownify }}</p>{{ end }}
-    {{ with .Content }}{{ partialCached "content.html" . . }}{{ end }}
+    {{ with .Content }}{{ partial "lowdit/typo-fr.html" . }}{{ end }}
   </section>
   {{ $pages := .RegularPages }}
   {{ $sort := site.Params.sligo.catalog.sortBy | default "date" }}

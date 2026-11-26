@@ -56,7 +56,7 @@
               <a href="#{{ anchorize .Title | safeURL }}"></a>
             </h2>
             <div class="title-increment">
-            {{- partial "content.html" .Content .Content }}
+            {{- partial "lowdit/typo-fr.html" .Content }}
             <br>
             <hr>
             <br>
@@ -82,7 +82,7 @@
       {{- end }}
       {{- $pages := where (where (.GetPage "interviews").RegularPagesRecursive "Params.slugpath" "eq" "digital-accessibility") "Title" "ne" "Model" }}
       {{ template "_internal/pagination.html" . }}
-      {{ with .Content }}{{ partial "content.html" . . }}{{- end }}
+      {{ with .Content }}{{ partial "lowdit/typo-fr.html" . }}{{- end }}
   </section>
 </div>
 {{ end }}
