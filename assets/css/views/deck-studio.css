@@ -1,10 +1,10 @@
 /* Vue deck-studio — Sligo : studio pro, fond clair Lowdit, affiches paysage */
-.lowdit--view-deck-studio {
+.lowdit--model-deck-studio {
   color: var(--lowdit-color-text);
   background: var(--lowdit-color-background);
 }
 
-.lowdit--view-deck-studio .lowdit-page-bg {
+.lowdit--model-deck-studio .lowdit-page-bg {
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--lowdit-color-text) 5%, var(--lowdit-color-background)) 0%,
@@ -13,63 +13,63 @@
   );
 }
 
-.lowdit--view-deck-studio .lowdit-page-bg::before {
+.lowdit--model-deck-studio .lowdit-page-bg::before {
   background: color-mix(in srgb, var(--lowdit-accent-sligo) 40%, transparent);
   opacity: 0.25;
 }
 
-.lowdit--view-deck-studio .lowdit-page-bg::after {
+.lowdit--model-deck-studio .lowdit-page-bg::after {
   opacity: 0.08;
 }
 
-.lowdit--view-deck-studio .lowdit-header {
+.lowdit--model-deck-studio .lowdit-header {
   border-bottom: 1px solid var(--lowdit-color-line);
   background: color-mix(in srgb, var(--lowdit-color-surface) 90%, var(--lowdit-color-background));
 }
 
-.lowdit--view-deck-studio .lowdit-logo:hover {
+.lowdit--model-deck-studio .lowdit-logo:hover {
   color: var(--lowdit-accent-sligo);
 }
 
-.lowdit--view-deck-studio .lowdit-main {
+.lowdit--model-deck-studio .lowdit-main {
   max-width: var(--lowdit-content-full);
 }
 
-.lowdit--view-deck-studio .lowdit-hero {
+.lowdit--model-deck-studio .lowdit-hero {
   border: none;
   padding: var(--lowdit-space-7) 0 var(--lowdit-space-5);
 }
 
-.lowdit--view-deck-studio .lowdit-hero h1 {
+.lowdit--model-deck-studio .lowdit-hero h1 {
   font-size: var(--lowdit-font-size-display);
   letter-spacing: -0.02em;
   max-width: 16ch;
 }
 
-.lowdit--view-deck-studio .lowdit-hero__eyebrow {
+.lowdit--model-deck-studio .lowdit-hero__eyebrow {
   color: var(--lowdit-accent-sligo);
 }
 
 
-.lowdit--view-deck-studio .catalog-grid,
+.lowdit--model-deck-studio .catalog-grid,
 .sligo-deck-studio .catalog-grid {
   grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   gap: var(--lowdit-grid-gap-lg);
 }
 
-.lowdit--view-deck-studio .catalog-card,
+.lowdit--model-deck-studio .catalog-card,
 .sligo-deck-studio .catalog-card {
   border: 1px solid var(--lowdit-color-line);
   background: var(--lowdit-color-surface);
   border-radius: var(--lowdit-radius-md);
 }
 
-.lowdit--view-deck-studio .catalog-card__visual,
+.lowdit--model-deck-studio .catalog-card__visual,
 .sligo-deck-studio .catalog-card__visual {
   aspect-ratio: 16 / 10;
 }
 
-.lowdit--view-deck-studio .catalog-card:hover,
+.lowdit--model-deck-studio .catalog-card:hover,
 .sligo-deck-studio .catalog-card:hover {
   box-shadow: var(--lowdit-shadow-md);
   border-color: color-mix(in srgb, var(--lowdit-accent-sligo) 35%, var(--lowdit-color-line));
@@ -94,7 +94,7 @@
    `body.` : la feuille de vue se charge avant charte-premium.css, dont
    `.lowdit-hero:not(.lowdit-hero--bare)` a la même spécificité. */
 /* Vues qui gardent un hero « ouvert » */
-body.lowdit--view-deck-studio .lowdit-hero {
+body.lowdit--model-deck-studio .lowdit-hero {
   background: transparent;
   border: none;
   box-shadow: none;
@@ -102,7 +102,7 @@ body.lowdit--view-deck-studio .lowdit-hero {
   padding-right: 0;
 }
 
-body.lowdit--view-deck-studio .lowdit-hero::before {
+body.lowdit--model-deck-studio .lowdit-hero::before {
   display: none;
 }
 
