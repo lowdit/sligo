@@ -39,6 +39,4 @@ removePathAccents = true
   outputs = ['HTML', 'presentation']
   [cascade.target]
     path = '/publication/**'
-# Feuille du modèle decks (l'accueil vient de sligo ou de minigo).
-[params.lowdit.models.decks]
-  sheet = "deck-studio"
+# Feuille du modèle decks : data/lowdit/modules/sligo.yaml.
