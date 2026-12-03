@@ -1,6 +1,5 @@
 {{- define "title" -}}{{ .Title }}{{- end -}}
 {{- define "main" -}}
-{{ partial "utils/css.html" (dict "context" . "filefolder" "object" "filename" "publication") }}
 {{- $kind := default "rapport" .Params.kind -}}
 {{- $deck := .OutputFormats.Get "presentation" -}}
 {{- $slides := .Params.slides | default dict -}}

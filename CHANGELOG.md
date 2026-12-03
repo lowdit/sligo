@@ -9,6 +9,38 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ### Cassé
 
+- **sligo importe lui-même le kit** (`config.toml`, `module.imports`) : un
+  site ne déclare que sligo.
+  Où : `theme = ["github.com/lowdit/sligo", "github.com/lowdit/lowdit-kit"]`.
+  Migrer : `theme = "github.com/lowdit/sligo"` (l'ancienne liste marche
+  encore, redondante).
+- **`object/publication.css` déclarée** (`data/lowdit/modules/sligo.yaml`,
+  `feuilles`, pages `type: publication` et `roles`), chargée par le kit ;
+  partial `utils/css.html` supprimé.
+  Où : un gabarit de site qui appelait `partial "utils/css.html"`.
+  Migrer : déclarer la feuille dans `data/lowdit/modules/<site>.yaml`.
+- **`_default/single.html`, `_default/list.html` et `posts/post-entry.html`
+  retirés** (gabarits Overgo qui masquaient le kit) : les pages simples et
+  les listes sans gabarit propre prennent ceux du kit (régions). Seules les
+  pages de taxonomie (`/categories/`, `/tags/`) changent dans l'exampleSite.
+  Où : un site qui comptait sur la liste de sligo (sommaire `study`,
+  numérotation `autonumbering`). Migrer : gabarit du site.
+- **API dépréciée quittée** : la vitrine (`home/slides-showcase.html`) lit
+  la feuille du modèle par `lowdit/model` au lieu de `lowdit/resolve-view`,
+  et ne re-lie plus les feuilles par `lowdit/view-styles`. Le hero ouvert du
+  studio, qui l'emportait par cet ordre, a sa règle
+  (`body.lowdit--model-deck-studio .sligo-deck-studio .lowdit-hero`).
+  Rendu inchangé.
+- **Accent de module retiré** (D7) : `publication.css` et `deck-studio.css`
+  lisent `--lowdit-color-accent` au lieu de `--lowdit-accent-sligo` (même
+  violet avec la marque par défaut).
+
+### Retiré
+
+- Appel inerte à `element/tableofcontents.css` (absente) dans
+  `elements/tableofcontent.html`.
+- `exampleSite/go.sum` suivi et `require` figés de `exampleSite/go.mod`.
+
 - **Classe de modèle renommée** : la feuille `assets/css/views/*.css` cible
   `.lowdit--model-<feuille>` (posée par le kit) au lieu de `.lowdit--view-<feuille>`.
   Où : CSS d'un site qui ciblait `.lowdit--view-*`. Migrer : renommer à l'identique.

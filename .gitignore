@@ -21,3 +21,4 @@ hugo.linux
 
 # Github workflows
 secrets.env
+go.sum
