@@ -1,6 +1,5 @@
 {{- define "title" -}}{{ .Title }}{{- end -}}
 {{- define "main" -}}
-{{ partial "utils/css.html" (dict "context" . "filefolder" "object" "filename" "publication") }}
 <section class="page-header">
   <h1 class="page-header-title">{{ .Title }}</h1>
   {{- with .Content }}<div class="page-header-desc">{{ . }}</div>{{ end }}

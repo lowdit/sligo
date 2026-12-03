@@ -1,7 +1,8 @@
 {{/* Accueil Sligo — vitrine decks (catalog) */}}
-{{- $view := partial "lowdit/resolve-view.html" . -}}
-<div class="sligo-deck-studio{{ if and $view (eq $view "deck-studio") }}{{ else }} sligo-deck-studio--plain{{ end }}">
-{{ partial "lowdit/view-styles.html" . }}
+{{- /* Feuille du modèle actif (lowdit/model, API du kit) : la vitrine prend
+       l'habillage « deck-studio » seulement quand c'est la feuille du site. */ -}}
+{{- $feuille := (partial "lowdit/model.html" .).feuille | default "" -}}
+<div class="sligo-deck-studio{{ if eq $feuille "views/deck-studio" }}{{ else }} sligo-deck-studio--plain{{ end }}">
 <div class="wrapper" data-width="wide">
 <header class="lowdit-hero lowdit-hero--slides">
   <p class="lowdit-hero__eyebrow">{{ site.Params.lowdit.homeEyebrow | default "Sligo" }}</p>

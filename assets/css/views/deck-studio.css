@@ -9,12 +9,12 @@
     180deg,
     color-mix(in srgb, var(--lowdit-color-text) 5%, var(--lowdit-color-background)) 0%,
     var(--lowdit-color-background) 35%,
-    color-mix(in srgb, var(--lowdit-accent-sligo) 10%, var(--lowdit-color-surface)) 100%
+    color-mix(in srgb, var(--lowdit-color-accent) 10%, var(--lowdit-color-surface)) 100%
   );
 }
 
 .lowdit--model-deck-studio .lowdit-page-bg::before {
-  background: color-mix(in srgb, var(--lowdit-accent-sligo) 40%, transparent);
+  background: color-mix(in srgb, var(--lowdit-color-accent) 40%, transparent);
   opacity: 0.25;
 }
 
@@ -28,7 +28,7 @@
 }
 
 .lowdit--model-deck-studio .lowdit-logo:hover {
-  color: var(--lowdit-accent-sligo);
+  color: var(--lowdit-color-accent);
 }
 
 .lowdit--model-deck-studio .lowdit-main {
@@ -47,7 +47,7 @@
 }
 
 .lowdit--model-deck-studio .lowdit-hero__eyebrow {
-  color: var(--lowdit-accent-sligo);
+  color: var(--lowdit-color-accent);
 }
 
 
@@ -72,7 +72,7 @@
 .lowdit--model-deck-studio .catalog-card:hover,
 .sligo-deck-studio .catalog-card:hover {
   box-shadow: var(--lowdit-shadow-md);
-  border-color: color-mix(in srgb, var(--lowdit-accent-sligo) 35%, var(--lowdit-color-line));
+  border-color: color-mix(in srgb, var(--lowdit-color-accent) 35%, var(--lowdit-color-line));
 }
 
 .sligo-deck-studio {
@@ -83,7 +83,20 @@
 }
 
 .sligo-deck-studio .lowdit-hero__eyebrow {
-  color: var(--lowdit-accent-sligo);
+  color: var(--lowdit-color-accent);
+}
+
+/* Vitrine des decks (accueil, home/slides-showcase) : le hero ouvert du
+   studio l'emporte sur celui de la coque, chargée après la feuille de vue
+   (même spécificité) ; d'où `body.` devant. */
+body.lowdit--model-deck-studio .sligo-deck-studio .lowdit-hero {
+  padding: var(--lowdit-space-7) 0 var(--lowdit-space-5);
+}
+
+body.lowdit--model-deck-studio .sligo-deck-studio .lowdit-hero h1 {
+  font-size: var(--lowdit-font-size-display);
+  letter-spacing: -0.02em;
+  max-width: 16ch;
 }
 
 .sligo-deck-studio--plain {
@@ -91,7 +104,7 @@
 }
 
 /* Règles de la vue, sorties des feuilles communes du kit (2026-11-25).
-   `body.` : la feuille de vue se charge avant charte-premium.css, dont
+   `body.` : la feuille de vue se charge avant la coque, dont
    `.lowdit-hero:not(.lowdit-hero--bare)` a la même spécificité. */
 /* Vues qui gardent un hero « ouvert » */
 body.lowdit--model-deck-studio .lowdit-hero {
