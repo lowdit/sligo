@@ -265,6 +265,11 @@
       hash: true,
       progress: true,
       backgroundTransition: 'fade',
+      // Mise en page : le CSS (sligo.css) occupe tout le viewport ; Reveal
+      // n'écrit plus de width/height/transform en ligne ni de display (sauf pour
+      // l'export PDF, ?print-pdf, qui dimensionne ses pages lui-même).
+      disableLayout: !/[?&]print-pdf/.test(window.location.search),
+      display: '',
       defaultTiming: defaultTiming(root),
       plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
     });
@@ -272,6 +277,36 @@
     deck.on('fragmentshown', function (event) {
       var stat = event.fragment && event.fragment.closest('.sligo-stat');
       if (stat) animateStat(stat);
+    });
+
+    // Export PDF (?print-pdf) : Reveal pose left/top/width en ligne sur chaque
+    // slide pour la centrer dans sa page ; Sligo la veut pleine page (inset: 0).
+    deck.on('pdf-ready', function () {
+      root.querySelectorAll('.pdf-page > section.sligo-slide').forEach(function (slide) {
+        ['left', 'top', 'width'].forEach(function (property) { slide.style.removeProperty(property); });
+      });
+    });
+
+    // Impression (Ctrl+P) : la feuille d'impression de Reveal n'a plus de
+    // !important, que les styles en ligne posés par Reveal l'emportent sur elle.
+    // On les écarte le temps d'imprimer : slides éloignées (display: none)
+    // remontrées, commandes, barre de progression et numéro masqués.
+    var printed = [];
+    window.addEventListener('beforeprint', function () {
+      root.querySelectorAll('.slides section').forEach(function (slide) {
+        if (slide.style.display === 'none') {
+          printed.push([slide, 'display', 'none']);
+          slide.style.removeProperty('display');
+        }
+      });
+      root.querySelectorAll('.controls, .progress, .slide-number').forEach(function (element) {
+        printed.push([element, 'display', element.style.display]);
+        element.style.display = 'none';
+      });
+    });
+    window.addEventListener('afterprint', function () {
+      printed.forEach(function (entry) { entry[0].style[entry[1]] = entry[2]; });
+      printed = [];
     });
 
     deck.on('slidechanged', function (event) {

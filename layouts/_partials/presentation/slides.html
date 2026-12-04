@@ -140,7 +140,7 @@
 
 {{- else if $slide.flux -}}
   {{- with $slidetitle }}<div class="sligo-recall">{{ . | markdownify | safeHTML }}</div>{{ end -}}
-  <div class="sligo-flux" style="grid-template-columns: repeat({{ len $slide.flux }}, minmax(0, 1fr));">
+  <div class="sligo-flux" style="--sligo-flux-count: {{ len $slide.flux }};">
     {{- range $item := $slide.flux -}}
       <article class="sligo-flux__step fragment">
         {{- if reflect.IsMap $item -}}

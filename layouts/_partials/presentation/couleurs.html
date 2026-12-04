@@ -1,0 +1,4 @@
+{{- /* Feuille générée du document sligo/deck : les couleurs et la police d'affichage du deck (palette.html). */ -}}
+{{- $p := partial "presentation/palette.html" . -}}
+{{- $css := printf ":root {\n  --sligo-bg: %s;\n  --sligo-ink: %s;\n  --sligo-blue: %s;\n  --sligo-violet: %s;\n  --sligo-red: %s;\n  --sligo-muted: %s;\n  --sligo-line: %s;\n  --sligo-display-font: %s;\n  --sligo-cover: %s;\n}\n" $p.background $p.ink $p.blue $p.violet $p.red $p.muted $p.line $p.display $p.cover -}}
+{{- return resources.FromString "css/sligo-deck-couleurs.css" $css -}}
