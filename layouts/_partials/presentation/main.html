@@ -25,39 +25,15 @@
 
   {{ partial "lowdit/social-meta.html" . }}
 
-  <link rel="stylesheet" href="{{ "assets/css/fonts.css" | relURL }}">
-  <link rel="stylesheet" href="{{ "assets/css/keyboard.css" | relURL }}">
+  {{- /* Feuilles du document autonome : déclarées dans data/lowdit/modules/sligo.yaml (docs/CSS.md, « Documents autonomes »). */}}
+  {{ partial "lowdit/document-feuilles.html" (dict "page" . "document" (cond (reflect.IsSlice .Params.slides) "sligo/deck-simple" "sligo/deck")) }}
 
-  {{ if reflect.IsSlice .Params.slides }}
-    <link rel="stylesheet" href="{{ "assets/css/simple.css" | relURL }}">
-  {{ else }}
-    <link rel="stylesheet" href="{{ "assets/css/reveal.css" | relURL }}">
-    <link rel="stylesheet" href="{{ "assets/css/sligo.css" | relURL }}">
-  {{ end }}
-
-  {{- /* Colorway (préréglage) puis `theme:` explicite, clé par clé. */ -}}
-  {{- $preset := dict -}}
-  {{- $colorway := .Params.colorway | default "papier" -}}
-  {{- with index (partial "presentation/colorways.html" .) $colorway -}}{{- $preset = . -}}{{- end -}}
-  {{- $t := .Params.theme | default dict -}}
-  {{- $fonts := partial "presentation/display-fonts.html" . -}}
-  {{- $display := index $fonts (default "" .Params.font) | default "inherit" -}}
-  {{- $blue := or $t.blue (index $preset "blue") "#164791" -}}
-  {{- $violet := or $t.violet (index $preset "violet") "#4631d4" -}}
-  {{- $red := or $t.red (index $preset "red") "#c61818" -}}
-  <style>
-    :root {
-      --sligo-bg: {{ or $t.background (index $preset "background") "#f7f6f2" }};
-      --sligo-ink: {{ or $t.ink (index $preset "ink") "#151d34" }};
-      --sligo-blue: {{ $blue | safeCSS }};
-      --sligo-violet: {{ $violet | safeCSS }};
-      --sligo-red: {{ $red | safeCSS }};
-      --sligo-muted: {{ or $t.muted (index $preset "muted") "#657083" }};
-      --sligo-line: {{ or $t.line (index $preset "line") "rgb(21 29 52 / .14)" | safeCSS }};
-      --sligo-display-font: {{ $display | safeCSS }};
-      --sligo-cover: {{ or $t.cover (index $preset "cover") (or $t.ink "#151d34") }};
-    }
-  </style>
+  {{- /* Colorway (préréglage) puis `theme:` explicite, clé par clé : fonds des slides ; les variables --sligo-* sont dans la feuille générée. */ -}}
+  {{- $p := partial "presentation/palette.html" . -}}
+  {{- $preset := $p.preset -}}
+  {{- $t := $p.t -}}
+  {{- $blue := $p.blue -}}
+  {{- $red := $p.red -}}
 </head>
 <body class="light{{ with .Params.font }} sligo-display-{{ . }}{{ end }}">
   {{- $path := "" -}}

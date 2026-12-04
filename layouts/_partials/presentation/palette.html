@@ -1,0 +1,25 @@
+{{- /*
+	Palette résolue d'un deck : colorway (préréglage) puis `theme:` explicite,
+	clé par clé. Lue par presentation/main.html (fonds des slides) et par la
+	feuille générée presentation/couleurs.html (variables --sligo-*).
+	Reçoit la page ; rend un dict : t (theme:), preset, display, blue, violet,
+	red, background, ink, muted, line, cover.
+*/ -}}
+{{- $preset := dict -}}
+{{- $colorway := .Params.colorway | default "papier" -}}
+{{- with index (partial "presentation/colorways.html" .) $colorway -}}{{- $preset = . -}}{{- end -}}
+{{- $t := .Params.theme | default dict -}}
+{{- $fonts := partial "presentation/display-fonts.html" . -}}
+{{- return dict
+	"t" $t
+	"preset" $preset
+	"display" (index $fonts (default "" .Params.font) | default "inherit")
+	"blue" (or $t.blue (index $preset "blue") "#164791")
+	"violet" (or $t.violet (index $preset "violet") "#4631d4")
+	"red" (or $t.red (index $preset "red") "#c61818")
+	"background" (or $t.background (index $preset "background") "#f7f6f2")
+	"ink" (or $t.ink (index $preset "ink") "#151d34")
+	"muted" (or $t.muted (index $preset "muted") "#657083")
+	"line" (or $t.line (index $preset "line") "rgb(21 29 52 / .14)")
+	"cover" (or $t.cover (index $preset "cover") (or $t.ink "#151d34"))
+-}}

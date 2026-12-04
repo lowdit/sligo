@@ -34,20 +34,19 @@
   .reveal .slides { width: 100%; height: 100%; }
 
   .reveal .slides section.sligo-slide {
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 100%;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     margin: 0;
     padding: var(--sligo-gutter);
-    display: flex !important;
+    display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     overflow: hidden;
   }
 
-  .sligo-cover { display: grid !important; place-items: center; }
+  .reveal .slides section.sligo-cover { display: grid; place-items: center; }
   .sligo-cover h1 { max-width: 25ch; text-align: center; }
 
   .sligo-title.sligo-title {
@@ -56,7 +55,7 @@
     text-align: center;
     width: 100ch;
   }
-  .sligo-title--fit { font-size: clamp(2.5rem, 7vw, 7rem) !important; line-height: .9; }
+  .sligo-title--fit { font-size: clamp(2.5rem, 7vw, 7rem); line-height: .9; }
 
   .sligo-text {
     width: var(--sligo-text);
@@ -107,7 +106,9 @@
   }
   .sligo-kicker { margin-bottom: 1rem; opacity: .85; color: var(--sligo-muted); }
   .sligo-part.sligo-part { width: min(80vw, 120rem); max-width: 100ch; text-align: center; margin: auto; }
-  .sligo-part h1, .sligo-part h2 { margin: 0; margin-inline: auto; line-height: 1.2 !important; font-size: clamp(3rem, 8vw, 8rem); line-height: .92; }
+  .sligo-part h1, .sligo-part h2 { margin: 0; margin-inline: auto; font-size: clamp(3rem, 8vw, 8rem); }
+  /* Sélecteur doublé : cet interligne l'emporte sur celui des polices d'affichage (body[class*="sligo-display-"], plus bas). */
+  .reveal .sligo-part.sligo-part h1, .reveal .sligo-part.sligo-part h2 { line-height: 1.2; }
   .sligo-part h2 { font-size: clamp(1.5rem, 6vw, 6rem); max-width: 100ch;}
 
 
@@ -143,7 +144,7 @@
   }
 
   /* COMPARE — vraie composition plein écran. */
-  .sligo-slide:has(> .sligo-compare), .sligo-slide:has(> .sligo-aside) { padding: 0 !important; display: block !important; }
+  .reveal .slides section.sligo-slide:has(> .sligo-compare), .reveal .slides section.sligo-slide:has(> .sligo-aside) { padding: 0; }
   .sligo-recall {
     position: absolute;
     z-index: 5;
@@ -169,7 +170,7 @@
   }
 
   .sligo-compare { width: 100vw; height: 100vh; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sligo-compare__column { --sligo-accent-text: var(--sligo-white); min-width: 0; min-height: 100vh; padding: clamp(3.5rem, 8vh, 7rem) clamp(1.5rem, 5vw, 6rem); display: flex !important; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--sligo-accent); color: contrast-color(var(--sligo-accent)); }
+  .sligo-compare__column { --sligo-accent-text: var(--sligo-white); min-width: 0; min-height: 100vh; padding: clamp(3.5rem, 8vh, 7rem) clamp(1.5rem, 5vw, 6rem); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--sligo-accent); color: contrast-color(var(--sligo-accent)); }
   .sligo-compare__column h2 { width: 100%; margin: 0 0 clamp(1.2rem, 4vh, 2.5rem); font-size: clamp(1.25rem, 2.2vw, 2rem); text-align: center;  color: contrast-color(var(--sligo-accent)); }
   .sligo-compare__content { width: min(100%, 42ch); display: grid; gap: clamp(1rem, 3vh, 2rem); align-items: center; justify-items: center; }
   .sligo-compare__column .sligo-text { width: 100%; max-width: 42ch; color: inherit; }
@@ -184,7 +185,7 @@
 
   /* ASIDE — image / propos principal + contexte. */
   .sligo-aside { width: 100vw; height: 100vh; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(18rem, .45fr); }
-  .sligo-aside__main, .sligo-aside__context { min-width: 0; min-height: 100vh; padding: clamp(3.5rem, 8vh, 7rem) clamp(1.5rem, 5vw, 6rem); display: flex !important; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .sligo-aside__main, .sligo-aside__context { min-width: 0; min-height: 100vh; padding: clamp(3.5rem, 8vh, 7rem) clamp(1.5rem, 5vw, 6rem); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
   .sligo-aside__main { background: var(--sligo-bg); }
   .sligo-aside__context { background: var(--sligo-accent); color: var(--sligo-accent-text, white); }
   .sligo-aside__main h2, .sligo-aside__context h2 { width: 100%; margin: 0 0 1rem; font-size: clamp(1.15rem, 2vw, 1.8rem); color: inherit; }
@@ -229,7 +230,7 @@
   .sligo-statement__accent { font-size: 1.2em; color: var(--sligo-violet); }
 
   /* FLUX — une chaîne orientée, pas une grille de cartes. */
-  .sligo-flux { width: min(90vw, 100rem); display: grid; align-items: stretch; gap: clamp(.5rem, 1.5vw, 1.5rem); }
+  .sligo-flux { width: min(90vw, 100rem); display: grid; grid-template-columns: repeat(var(--sligo-flux-count, 3), minmax(0, 1fr)); align-items: stretch; gap: clamp(.5rem, 1.5vw, 1.5rem); }
   .sligo-flux__step { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: .6rem; padding: clamp(1rem, 2.2vh, 2rem) clamp(.8rem, 1.8vw, 1.8rem); border: 1px solid var(--sligo-line); border-top: .28rem solid var(--sligo-violet); border-radius: var(--sligo-radius); background: #fff; color: var(--sligo-ink); text-align: left; }
   .sligo-flux__step h2 { margin: 0; font-size: clamp(1.1rem, 2vw, 1.8rem); line-height: 1.1; }
   .sligo-flux__text { font-size: clamp(.9rem, 1.35vw, 1.1rem); line-height: 1.4; color: var(--sligo-muted); }
@@ -435,33 +436,32 @@ body.sligo-reader .reveal {
 }
 
 body.sligo-reader .reveal .slides {
-  position: static;
-  width: 100% !important;
-  height: auto !important;
+  width: 100%;
+  height: auto;
   overflow: visible;
-  transform: none !important;
-  left: auto !important;
-  top: auto !important;
+  transform: none;
+  left: auto;
+  top: auto;
   display: block;
 }
 
 body.sligo-reader .reveal .slides > section,
 body.sligo-reader .reveal .slides > section.sligo-slide {
-  position: relative !important;
-  inset: auto !important;
-  width: 100% !important;
-  height: auto !important;
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
   min-height: 100svh;
-  margin: 0 !important;
-  padding: clamp(2rem, 7vh, 4rem) var(--sligo-gutter) !important;
-  display: flex !important;
+  margin: 0;
+  padding: clamp(2rem, 7vh, 4rem) var(--sligo-gutter);
+  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  overflow: visible !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: none !important;
+  overflow: visible;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
 }
 
 body.sligo-reader .reveal .slides > section.sligo-slide + section.sligo-slide {
@@ -469,15 +469,15 @@ body.sligo-reader .reveal .slides > section.sligo-slide + section.sligo-slide {
 }
 
 body.sligo-reader .reveal .slides > section.sligo-cover {
-  display: grid !important;
+  display: grid;
   place-items: center;
 }
 
 body.sligo-reader .reveal .slides > section.sligo-slide:has(> .sligo-compare),
 body.sligo-reader .reveal .slides > section.sligo-slide:has(> .sligo-aside),
 body.sligo-reader .reveal .slides > section.sligo-slide:has(> .sligo-radial) {
-  padding: 0 !important;
-  display: block !important;
+  padding: 0;
+  display: block;
 }
 
 body.sligo-reader .reveal .slides > section.sligo-slide .sligo-compare,
@@ -487,16 +487,16 @@ body.sligo-reader .reveal .slides > section.sligo-slide .sligo-aside {
 }
 
 /* Fragments : dans un lecteur, tout le propos doit être lisible sans clic. */
-body.sligo-reader .reveal .fragment {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: none !important;
+body.sligo-reader .reveal .fragment.fragment.fragment {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
 }
 
 /* Flux : à plat, la chaîne se lit de haut en bas. */
 body.sligo-reader .sligo-flux {
   width: 100%;
-  grid-template-columns: 1fr !important;
+  grid-template-columns: 1fr;
 }
 
 body.sligo-reader .sligo-flux__step + .sligo-flux__step::before {
@@ -548,13 +548,13 @@ body.sligo-reader .sligo-radial__item small {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal .fragment, .reveal .sligo-statement__text { transition: none !important; animation: none !important; }
-  .sligo-barre__fill { transition: none !important; }
-  .sligo-slide mark::after { transition: none !important; transform: scaleX(1); }
+  .reveal .fragment, .reveal .sligo-statement__text { transition: none; animation: none; }
+  .sligo-barre__fill { transition: none; }
+  .sligo-slide mark::after { transition: none; transform: scaleX(1); }
 }
 
 /* RADIAL — composition organisationnelle en HTML/CSS, sans SVG ni JS. */
-.sligo-slide:has(> .sligo-radial) { padding: 0 !important; }
+.reveal .slides section.sligo-slide:has(> .sligo-radial) { padding: 0; }
 .sligo-radial {
   --sligo-radial-radius: min(31vh, 27vw);
   position: relative;
@@ -631,7 +631,7 @@ body.sligo-reader .sligo-radial__item small {
   .sligo-action-map { grid-template-columns: 1fr; }
 
   /* Flux vertical et barres pleine largeur sur petit écran. */
-  .sligo-flux { grid-template-columns: 1fr !important; gap: 1.6rem; }
+  .sligo-flux { grid-template-columns: 1fr; gap: 1.6rem; }
   .sligo-flux__step + .sligo-flux__step::before {
     content: "↓";
     top: -.9rem;

@@ -35,6 +35,45 @@ reçoivent les sites qui suivent `main`. Politique :
   lisent `--lowdit-color-accent` au lieu de `--lowdit-accent-sligo` (même
   violet avec la marque par défaut).
 
+### Modifié
+
+- **Le deck reveal.js est un document autonome** (F5) : ses feuilles se
+  déclarent dans `data/lowdit/modules/sligo.yaml` (`document: sligo/deck`, et
+  `sligo/deck-simple` pour le format ancien `slides:` en liste) ; le gabarit
+  `presentation/main.html` n'écrit plus ni `<link rel=stylesheet>` ni
+  `<style>` et appelle `lowdit/document-feuilles`. Les couleurs et la police
+  d'affichage (variables `--sligo-*`) viennent d'une feuille générée
+  (`presentation/couleurs.html`, palette dans `presentation/palette.html`).
+  Où : `layouts/_partials/presentation/`, `data/lowdit/modules/sligo.yaml`.
+  Migrer : rien ; les feuilles sont servies sous `/css/…` (empreinte,
+  minifiées) au lieu de `/assets/css/{fonts,keyboard,reveal,sligo,simple}.css`.
+- **Feuilles du deck déplacées** de `static/assets/css/` vers
+  `assets/css/deck/` (`keyboard`, `reveal`, `sligo`, `simple`) : l'ancienne
+  URL `/assets/css/reveal.css` (et sœurs) n'est plus publiée.
+- **Plus aucun `!important`** dans les feuilles du module (156 occurrences
+  avant, dans `static/assets/css/` : 116 dans `reveal.css`, 40 dans
+  `sligo.css`). Reveal ne pose plus de mise en page en ligne
+  (`disableLayout: true`, `display: ''` dans `static/assets/js/sligo.js` ;
+  l'export `?print-pdf` garde sa mise en page) : le CSS l'emporte par la
+  spécificité. Les règles d'impression, d'export PDF et de vue d'ensemble de
+  `reveal.css` qui portaient `!important` ont un sélecteur renforcé
+  (`:root:root:root`, classe répétée). Le rendu à l'écran est inchangé.
+  Où : `assets/css/deck/*.css`, `static/assets/js/sligo.js`.
+  Migrer : un site qui surcharge ces feuilles ne peut plus compter sur
+  `!important` côté module.
+- **Vue d'ensemble (touche Échap) rétablie** : `.slides.absolute` imposait
+  `transform: none !important` et masquait les miniatures de Reveal.
+- **Impression** (Ctrl+P) : `sligo.js` retire le `display: none` posé par
+  Reveal sur les slides éloignées (`beforeprint`) ; sans cela la feuille
+  d'impression, qui n'a plus `!important`, n'imprimerait que les slides
+  proches de la courante.
+- **Slides éloignées** (hors `viewDistance`) : masquées par Reveal
+  (`display: none`) au lieu d'être rendues invisibles ; aucun changement
+  visible.
+- **Flux** : `slides.html` pose `--sligo-flux-count` (variable) au lieu de
+  `grid-template-columns` en ligne, pour que la règle mobile l'emporte sans
+  `!important`.
+
 ### Retiré
 
 - Appel inerte à `element/tableofcontents.css` (absente) dans

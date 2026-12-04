@@ -14,3 +14,23 @@ modeles:
 feuilles:
   - feuille: object/publication
     quand: { types: [publication, roles] }
+
+# Deck reveal.js : document autonome (layouts/_partials/presentation/main.html,
+# docs/CSS.md, « Documents autonomes »). Aucun gabarit du module ne pose
+# <link> ni <style> (F5). Ordre = cascade : polices du kit, clavier, moteur,
+# feuille Sligo, puis les couleurs du deck (feuille générée depuis la page).
+# Deck au format ancien (`slides:` en liste) : « sligo/deck-simple ».
+  - feuille: fonts
+    document: [sligo/deck, sligo/deck-simple]
+  - feuille: deck/keyboard
+    document: [sligo/deck, sligo/deck-simple]
+  - feuille: deck/reveal
+    document: sligo/deck
+  - feuille: deck/sligo
+    document: sligo/deck
+  - feuille: deck/simple
+    document: sligo/deck-simple
+  - feuille: deck/couleurs
+    partial: presentation/couleurs.html
+    document: [sligo/deck, sligo/deck-simple]
+    couche: site
