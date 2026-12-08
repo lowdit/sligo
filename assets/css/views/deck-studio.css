@@ -66,10 +66,6 @@
   padding: 0;
 }
 
-.sligo-deck-studio .lowdit-hero__eyebrow {
-  color: var(--lowdit-color-accent);
-}
-
 /* Vitrine des decks (accueil, home/slides-showcase) : le hero ouvert du
    studio l'emporte sur celui de la coque, chargée après la feuille de vue
    (même spécificité) ; d'où `body.` devant. */
