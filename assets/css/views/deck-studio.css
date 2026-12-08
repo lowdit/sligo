@@ -1,4 +1,7 @@
-/* Vue deck-studio — Sligo : studio pro, fond clair Lowdit, affiches paysage */
+/* Vue deck-studio — Sligo : studio pro, fond clair Lowdit, affiches paysage.
+   R2 (décision humaine du 2026-12-08 : modules, rendu actuel gardé) : retirées la largeur du corps, la mise en
+   page du bandeau, la taille du titre et la couleur du sur-titre, que la coque du kit battait déjà en rendu
+   par défaut. À rouvrir en R3 si le bandeau doit changer. */
 .lowdit--model-deck-studio {
   color: var(--lowdit-color-text);
   background: var(--lowdit-color-background);
@@ -31,25 +34,6 @@
   color: var(--lowdit-color-accent);
 }
 
-.lowdit--model-deck-studio .lowdit-main {
-  max-width: var(--lowdit-content-full);
-}
-
-.lowdit--model-deck-studio .lowdit-hero {
-  border: none;
-  padding: var(--lowdit-space-7) 0 var(--lowdit-space-5);
-}
-
-.lowdit--model-deck-studio .lowdit-hero h1 {
-  font-size: var(--lowdit-font-size-display);
-  letter-spacing: -0.02em;
-  max-width: 16ch;
-}
-
-.lowdit--model-deck-studio .lowdit-hero__eyebrow {
-  color: var(--lowdit-color-accent);
-}
-
 
 .lowdit--model-deck-studio .catalog-grid,
 .sligo-deck-studio .catalog-grid {
@@ -60,8 +44,7 @@
 .lowdit--model-deck-studio .catalog-card,
 .sligo-deck-studio .catalog-card {
   border: 1px solid var(--lowdit-color-line);
-  background: var(--lowdit-color-surface);
-  border-radius: var(--lowdit-radius-md);
+  background: var(--lowdit-color-surface);  border-radius: var(--lowdit-radius-md);
 }
 
 .lowdit--model-deck-studio .catalog-card__visual,
