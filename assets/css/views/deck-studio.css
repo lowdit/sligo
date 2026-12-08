@@ -44,7 +44,8 @@
 .lowdit--model-deck-studio .catalog-card,
 .sligo-deck-studio .catalog-card {
   border: 1px solid var(--lowdit-color-line);
-  background: var(--lowdit-color-surface);  border-radius: var(--lowdit-radius-md);
+  background: var(--lowdit-color-surface);
+  border-radius: var(--lowdit-radius-md);
 }
 
 .lowdit--model-deck-studio .catalog-card__visual,
