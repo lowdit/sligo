@@ -11,11 +11,10 @@
   {{ else }}
     {{ $pages = $pages.ByDate.Reverse }}
   {{ end }}
-  <section class="catalog-grid sligo-deck-grid">
+  <section class="lowdit-cards">
     {{ range $i, $p := $pages }}
       {{ partial "presentation/card-deck.html" (dict "page" $p "index" $i) }}
     {{ end }}
   </section>
-  {{ partial "catalog/styles.html" . }}
   {{ if not $pages }}<p>{{ i18n "list-empty" | default "Aucune présentation." }}</p>{{ end }}
 </div>

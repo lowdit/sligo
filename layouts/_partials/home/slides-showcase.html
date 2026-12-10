@@ -21,12 +21,11 @@
   {{- with $sec -}}
     {{- $pages := where .RegularPages "File.ContentBaseName" "!=" "slides-impact" -}}
     {{- $pages = $pages.ByDate.Reverse -}}
-    <section class="grid catalog-grid sligo-deck-grid" data-fit="dense">
+    <section class="lowdit-cards">
       {{- range $i, $p := $pages -}}
         {{ partial "presentation/card-deck.html" (dict "page" $p "index" $i) }}
       {{- end -}}
     </section>
-    {{ partial "catalog/styles.html" . }}
   {{- else -}}
     <p>{{ i18n "list-empty" | default "Aucune présentation." }}</p>
   {{- end -}}

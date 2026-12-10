@@ -35,30 +35,6 @@
 }
 
 
-.lowdit--model-deck-studio .catalog-grid,
-.sligo-deck-studio .catalog-grid {
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: var(--lowdit-grid-gap-lg);
-}
-
-.lowdit--model-deck-studio .catalog-card,
-.sligo-deck-studio .catalog-card {
-  border: 1px solid var(--lowdit-color-line);
-  background: var(--lowdit-color-surface);
-  border-radius: var(--lowdit-radius-md);
-}
-
-.lowdit--model-deck-studio .catalog-card__visual,
-.sligo-deck-studio .catalog-card__visual {
-  aspect-ratio: 16 / 10;
-}
-
-.lowdit--model-deck-studio .catalog-card:hover,
-.sligo-deck-studio .catalog-card:hover {
-  box-shadow: var(--lowdit-shadow-md);
-  border-color: color-mix(in srgb, var(--lowdit-color-accent) 35%, var(--lowdit-color-line));
-}
-
 .sligo-deck-studio {
   color: var(--lowdit-color-text);
   background: var(--lowdit-color-background);

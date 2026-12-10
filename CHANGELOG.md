@@ -7,6 +7,10 @@ reçoivent les sites qui suivent `main`. Politique :
 
 ## Non publié
 
+### Modifié
+
+- **R5a K1 : la carte de deck est la carte du kit.** `presentation/card-deck` produit `lowdit-card` + `[data-visual]` (titre h3, une description, date · durée en méta) ; la liste et la vitrine utilisent `lowdit-cards`. Les règles `.catalog-card` / `.catalog-grid` de `views/deck-studio.css` sont retirées, `catalog/styles.html` n'est plus appelé. `sligo.yaml` déclare `components/card-visual` (accueil et section `decks`). Migrer : un site qui surchargeait `.catalog-card__*` ou `.sligo-deck-card` vise `.lowdit-card`.
+
 ### Cassé
 
 - **sligo importe lui-même le kit** (`config.toml`, `module.imports`) : un
