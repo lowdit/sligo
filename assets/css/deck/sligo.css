@@ -680,3 +680,70 @@ body[class*="sligo-display-"] .sligo-title--fit {
   .sligo-cover__badge { position: static; margin-top: 1.5rem; justify-items: center; text-align: center; }
   .sligo-cover { align-content: center; }
 }
+
+/* Impression. La feuille d'impression de Reveal force display:block et
+   padding:0 sur chaque section, avec html:root:root:root. On rétablit la mise
+   en page Sligo (slide pleine page, contenu centré) avec la même force, plus la
+   classe .sligo-slide. Deux cas : export ?print-pdf, et Ctrl+P sur l'URL simple. */
+/* ?print-pdf : les variables de mise en page en vw suivent le papier et le
+   zoom, pas la page PDF (~1000 px). On les fixe pour que le centrage ne dépende
+   plus du zoom. Pas de saut de page après la dernière slide (page vide). */
+html:root:root:root.print-pdf {
+  --sligo-gutter: 2.5rem;
+  --sligo-content: 100%;
+}
+html:root:root:root.print-pdf .reveal .slides .pdf-page:last-child { break-after: auto; page-break-after: auto; }
+html:root:root:root.print-pdf .reveal .slides section.sligo-slide .sligo-text { width: 100%; max-width: 46rem; margin-inline: auto; }
+html:root:root:root.print-pdf .reveal .slides section.sligo-slide .sligo-text > ol,
+html:root:root:root.print-pdf .reveal .slides section.sligo-slide .sligo-text > ul { width: fit-content; max-width: 100%; margin-inline: auto; }
+
+html:root:root:root.print-pdf .reveal .slides section.sligo-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: var(--sligo-gutter);
+}
+html:root:root:root.print-pdf .reveal .slides section.sligo-cover { display: grid; place-items: center; inset: 0; width: 100%; height: 100%; padding: var(--sligo-gutter); }
+html:root:root:root.print-pdf .reveal .slides section.sligo-slide:has(> .sligo-compare),
+html:root:root:root.print-pdf .reveal .slides section.sligo-slide:has(> .sligo-aside) { padding: 0; }
+html:root:root:root.print-pdf .reveal .slides section.sligo-slide .sligo-title { max-width: 100%; }
+
+/* ?print-pdf : la page PDF de Reveal fait ~1000 × 727 px. Les unités vw/vh et
+   le seuil de 900 px suivent le papier et le zoom, pas cette page : selon le
+   zoom, compare s'empilait sur 2 pages et la couverture débordait. On fixe la
+   mise en page bureau, relative à la page. */
+html:root:root:root.print-pdf .reveal .sligo-compare,
+html:root:root:root.print-pdf .reveal .sligo-aside { width: 100%; height: 100%; min-height: 0; }
+html:root:root:root.print-pdf .reveal .sligo-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html:root:root:root.print-pdf .reveal .sligo-aside { grid-template-columns: minmax(0, 1.55fr) minmax(0, .45fr); }
+html:root:root:root.print-pdf .reveal .sligo-compare__column,
+html:root:root:root.print-pdf .reveal .sligo-aside__main,
+html:root:root:root.print-pdf .reveal .sligo-aside__context { min-height: 0; height: 100%; padding: 2.5rem 2rem; }
+html:root:root:root.print-pdf .reveal .sligo-steps { width: 100%; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+html:root:root:root.print-pdf .reveal .sligo-stats,
+html:root:root:root.print-pdf .reveal .sligo-cards { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html:root:root:root.print-pdf .reveal .sligo-quiz__choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html:root:root:root.print-pdf .reveal .sligo-cover h1 { font-size: 2.6rem; line-height: 1.05; }
+html:root:root:root.print-pdf .reveal .sligo-cover p { font-size: 1.1rem; }
+
+/* Format de page 16:9 sans marge. En ?print-pdf, Reveal injecte ensuite son
+   propre @page, qui l'emporte. */
+@page { size: 16in 9in; margin: 0; }
+
+@media print {
+  html:root:root:root:not(.print-pdf) .reveal .slides section.sligo-slide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: var(--sligo-gutter);
+    break-after: page;
+  }
+  html:root:root:root:not(.print-pdf) .reveal .slides section.sligo-cover { display: grid; place-items: center; }
+  html:root:root:root:not(.print-pdf) .reveal .slides section.sligo-slide .sligo-title { max-width: 100%; }
+}

@@ -143,6 +143,15 @@ reçoivent les sites qui suivent `main`. Politique :
   Lowdit : une marque déclinée s'y applique. Même rendu pour Lowdit.
 - **L'accueil affiche la vitrine des decks** : il testait l'ancien chemin
   `partials/` et montrait toujours l'ébauche.
+- **Export PDF (`?print-pdf`) fiable, quel que soit le zoom.** Où :
+  `static/assets/js/sligo.js`, `assets/css/deck/sligo.css`.
+  `?print-pdf` démarre toujours Reveal (plus de mode lecture sous 900 px) ;
+  la page ne se recharge plus pendant l'impression (Ctrl+P) ; une page par
+  slide, fragments visibles (`pdfSeparateFragments: false`) ; la couverture
+  n'est plus décalée hors de la page ; mise en page bureau fixée en
+  `?print-pdf` (variables en rem/%, compare et aside en deux colonnes, pas de
+  page vide finale) contre la feuille d'impression de Reveal. Migrer : rien.
+  Connu : Ctrl+P sans `?print-pdf` reste approximatif.
 
 ## v0.3.3
 

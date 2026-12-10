@@ -253,7 +253,9 @@
 
     addListFragments(root);
 
-    if (window.matchMedia && window.matchMedia(READER_QUERY).matches) {
+    // L'export PDF (?print-pdf) passe toujours par Reveal, même sur écran étroit.
+    var printPdf = /[?&]print-pdf/.test(window.location.search);
+    if (!printPdf && window.matchMedia && window.matchMedia(READER_QUERY).matches) {
       bootReader(root);
       return;
     }
@@ -269,6 +271,9 @@
       // n'écrit plus de width/height/transform en ligne ni de display (sauf pour
       // l'export PDF, ?print-pdf, qui dimensionne ses pages lui-même).
       disableLayout: !/[?&]print-pdf/.test(window.location.search),
+      // PDF : une page par slide, tous les fragments visibles. Par défaut,
+      // Reveal imprime une page par étape de fragment, dont une première vide.
+      pdfSeparateFragments: false,
       display: '',
       defaultTiming: defaultTiming(root),
       plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
@@ -282,7 +287,7 @@
     // Export PDF (?print-pdf) : Reveal pose left/top/width en ligne sur chaque
     // slide pour la centrer dans sa page ; Sligo la veut pleine page (inset: 0).
     deck.on('pdf-ready', function () {
-      root.querySelectorAll('.pdf-page > section.sligo-slide').forEach(function (slide) {
+      root.querySelectorAll('.pdf-page > section.sligo-slide, .pdf-page > section.sligo-cover').forEach(function (slide) {
         ['left', 'top', 'width'].forEach(function (property) { slide.style.removeProperty(property); });
       });
     });
@@ -334,9 +339,18 @@
     });
   }
 
-  if (window.matchMedia) {
+  // Impression (Ctrl+P) : l'aperçu change la largeur de la page. Sans ce
+  // drapeau, le passage sous 900 px rechargeait la page en plein aperçu.
+  var printing = false;
+  window.addEventListener('beforeprint', function () { printing = true; });
+  window.addEventListener('afterprint', function () {
+    window.setTimeout(function () { printing = false; }, 500);
+  });
+
+  if (window.matchMedia && !/[?&]print-pdf/.test(window.location.search)) {
     var readerMedia = window.matchMedia(READER_QUERY);
     var onReaderChange = function (event) {
+      if (printing || window.matchMedia('print').matches) return;
       var reader = document.body.classList.contains('sligo-reader');
       if (event.matches !== reader) window.location.reload();
     };
