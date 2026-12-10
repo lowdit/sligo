@@ -2,12 +2,12 @@
    R2 (décision humaine du 2026-12-08 : modules, rendu actuel gardé) : retirées la largeur du corps, la mise en
    page du bandeau, la taille du titre et la couleur du sur-titre, que la coque du kit battait déjà en rendu
    par défaut. À rouvrir en R3 si le bandeau doit changer. */
-.lowdit--model-deck-studio {
+.model-deck-studio {
   color: var(--lowdit-color-text);
   background: var(--lowdit-color-background);
 }
 
-.lowdit--model-deck-studio .lowdit-page-bg {
+.model-deck-studio .lowdit-page-bg {
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--lowdit-color-text) 5%, var(--lowdit-color-background)) 0%,
@@ -16,21 +16,21 @@
   );
 }
 
-.lowdit--model-deck-studio .lowdit-page-bg::before {
+.model-deck-studio .lowdit-page-bg::before {
   background: color-mix(in srgb, var(--lowdit-color-accent) 40%, transparent);
   opacity: 0.25;
 }
 
-.lowdit--model-deck-studio .lowdit-page-bg::after {
+.model-deck-studio .lowdit-page-bg::after {
   opacity: 0.08;
 }
 
-.lowdit--model-deck-studio .lowdit-header {
+.model-deck-studio .lowdit-header {
   border-bottom: 1px solid var(--lowdit-color-line);
   background: color-mix(in srgb, var(--lowdit-color-surface) 90%, var(--lowdit-color-background));
 }
 
-.lowdit--model-deck-studio .lowdit-logo:hover {
+.model-deck-studio .lowdit-logo:hover {
   color: var(--lowdit-color-accent);
 }
 
@@ -45,11 +45,11 @@
 /* Vitrine des decks (accueil, home/slides-showcase) : le hero ouvert du
    studio l'emporte sur celui de la coque, chargée après la feuille de vue
    (même spécificité) ; d'où `body.` devant. */
-body.lowdit--model-deck-studio .sligo-deck-studio .lowdit-hero {
+body.model-deck-studio .sligo-deck-studio .lowdit-hero {
   padding: var(--lowdit-space-7) 0 var(--lowdit-space-5);
 }
 
-body.lowdit--model-deck-studio .sligo-deck-studio .lowdit-hero h1 {
+body.model-deck-studio .sligo-deck-studio .lowdit-hero h1 {
   font-size: var(--lowdit-font-size-display);
   letter-spacing: -0.02em;
   max-width: 16ch;
@@ -63,7 +63,7 @@ body.lowdit--model-deck-studio .sligo-deck-studio .lowdit-hero h1 {
    `body.` : la feuille de vue se charge avant la coque, dont
    `.lowdit-hero:not(.lowdit-hero--bare)` a la même spécificité. */
 /* Vues qui gardent un hero « ouvert » */
-body.lowdit--model-deck-studio .lowdit-hero {
+body.model-deck-studio .lowdit-hero {
   background: transparent;
   border: none;
   box-shadow: none;
@@ -71,7 +71,7 @@ body.lowdit--model-deck-studio .lowdit-hero {
   padding-right: 0;
 }
 
-body.lowdit--model-deck-studio .lowdit-hero::before {
+body.model-deck-studio .lowdit-hero::before {
   display: none;
 }
 
