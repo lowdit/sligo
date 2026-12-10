@@ -7,6 +7,7 @@ nom: sligo
 regions: [ouverture, corps, marge, liste]
 modeles:
   decks:
+    libelle: Présentations
     # L'accueil vient de sligo (index) ou de minigo.
     feuille: views/deck-studio
 # Feuille de page (lowdit-kit docs/CSS.md, « Feuilles de page ») : les
