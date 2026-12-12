@@ -48,7 +48,7 @@
   display: inline-block;
   padding: .55em 1.3em;
   border: 2px solid var(--lowdit-color-accent);
-  border-radius: var(--lowdit-radius-pill);
+  border-radius: var(--lowdit-radius-lg);
   color: var(--lowdit-color-accent);
   font-weight: 700;
   text-decoration: none;
@@ -125,7 +125,7 @@
 
 .publication__role {
   padding: .35em 1em;
-  border-radius: var(--lowdit-radius-pill);
+  border-radius: var(--lowdit-radius-lg);
   border: 1px solid rgb(70 49 212 / .35);
   background: var(--lowdit-color-surface);
   color: var(--lowdit-color-accent);

@@ -16,8 +16,6 @@ feuilles:
   - feuille: object/publication
     quand: { types: [publication, roles] }
   # Carte « avec visuel » du kit (lowdit-card + [data-visual]) : vitrine et liste des decks.
-  - { feuille: components/card-visual, couche: elements, quand: { accueil: true } }
-  - { feuille: components/card-visual, couche: elements, quand: { sections: [decks] } }
 
 # Deck reveal.js : document autonome (layouts/_partials/presentation/main.html,
 # docs/CSS.md, « Documents autonomes »). Aucun gabarit du module ne pose

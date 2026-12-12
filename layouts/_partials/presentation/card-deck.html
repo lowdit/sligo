@@ -1,18 +1,7 @@
-{{/* Dict: page, index (optional) — carte de présentation (R5a K1 : `lowdit-card` + visuel).
-     Cinq emplacements : visuel, titre (h3, porte le lien), un texte (description),
-     méta (date · durée). */}}
+{{/* Dict: page, index (optional) — carte de présentation : carte unique du kit (catalog/card.html),
+     sans visuel (retiré du kit v1). Titre (h3, porte le lien), description, méta (date · durée). */}}
 {{- $p := .page -}}
-{{- $idx := int (default 0 .index) -}}
-{{- $art := partial "catalog/visual-art.html" (dict "key" $p.RelPermalink "index" $idx "accent" ($p.Params.accent | default "")) -}}
-{{- $label := upper (substr ($p.File.ContentBaseName | default "P") 0 2) -}}
-<article class="lowdit-card">
-  {{ partial "catalog/card-visual.html" (dict "art" $art "label" $label "thumbnail" $p.Params.thumbnail "forme" "lowdit") }}
-  <div>
-    <h3><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></h3>
-    {{- with $p.Description -}}<p class="lowdit-card__body">{{ . | markdownify }}</p>{{- end -}}
-    <p class="lowdit-card__meta">
-      {{- with $p.Date -}}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2 Jan 2006" }}</time>{{- end -}}
-      {{- with $p.Params.duration -}} · {{ . }}{{ end -}}
-    </p>
-  </div>
-</article>
+{{- $meta := slice -}}
+{{- with $p.Date -}}{{- $meta = $meta | append (.Format "2 Jan 2006") -}}{{- end -}}
+{{- with $p.Params.duration -}}{{- $meta = $meta | append (string .) -}}{{- end -}}
+{{ partial "catalog/card.html" (dict "page" $p "heading" "h3" "meta" (delimit $meta " · ")) }}

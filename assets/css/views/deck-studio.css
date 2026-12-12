@@ -50,7 +50,7 @@ body.model-deck-studio .sligo-deck-studio .lowdit-hero {
 }
 
 body.model-deck-studio .sligo-deck-studio .lowdit-hero h1 {
-  font-size: var(--lowdit-font-size-display);
+  font-size: var(--lowdit-type-3xl);
   letter-spacing: -0.02em;
   max-width: 16ch;
 }
