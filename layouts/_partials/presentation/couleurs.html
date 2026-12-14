@@ -1,4 +1,4 @@
 {{- /* Feuille générée du document sligo/deck : les couleurs et la police d'affichage du deck (palette.html). */ -}}
 {{- $p := partial "presentation/palette.html" . -}}
-{{- $css := printf ":root {\n  --sligo-bg: %s;\n  --sligo-ink: %s;\n  --sligo-blue: %s;\n  --sligo-violet: %s;\n  --sligo-red: %s;\n  --sligo-muted: %s;\n  --sligo-line: %s;\n  --sligo-display-font: %s;\n  --sligo-cover: %s;\n}\n" $p.background $p.ink $p.blue $p.violet $p.red $p.muted $p.line $p.display $p.cover -}}
+{{- $css := printf ":root {\n  --sligo-bg: %s;\n  --sligo-ink: %s;\n  --sligo-blue: %s;\n  --sligo-violet: %s;\n  --sligo-red: %s;\n  --sligo-muted: %s;\n  --sligo-line: %s;\n  --sligo-display-font: %s;\n  --sligo-cover: %s;\n  --sligo-fiche-1: %s;\n  --sligo-fiche-2: %s;\n  --sligo-fiche-3: %s;\n  --sligo-fiche-4: %s;\n  --sligo-fiche-5: %s;\n  --sligo-fiche-6: %s;\n}\n" $p.background $p.ink $p.blue $p.violet $p.red $p.muted $p.line $p.display $p.cover $p.fiche1 $p.fiche2 $p.fiche3 $p.fiche4 $p.fiche5 $p.fiche6 -}}
 {{- return resources.FromString "css/sligo-deck-couleurs.css" $css -}}
