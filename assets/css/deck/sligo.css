@@ -750,7 +750,7 @@ html:root:root:root.print-pdf .reveal .sligo-cover p { font-size: 1.1rem; }
 
 /* Fiche métier (composant « fiche », layouts/_partials/presentation/fiche.html).
    Donnée : data/fiches/<source>.yaml du site. Couleur par fiche : classe fiche--<id>. */
-.fiche{--fiche-ink:var(--sligo-ink);--fiche-accent:#164791;--fiche-paper:#fffdf8;--fiche-soft:#ece3d0;
+.fiche{--fiche-ink:var(--sligo-ink);--fiche-accent:var(--sligo-fiche-1);--fiche-paper:#fffdf8;--fiche-soft:#ece3d0;
   box-sizing:border-box;width:min(100%,88rem);margin:0 auto;display:grid;
   grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);
   grid-template-areas:"tete tete tete" "role role role" "taches compet compet" "taches produit intitules" "refs refs refs";
@@ -764,10 +764,10 @@ html:root:root:root.print-pdf .reveal .sligo-cover p { font-size: 1.1rem; }
 .fiche--piloter{--fiche-accent:var(--sligo-fiche-5)}
 .fiche--accompagner{--fiche-accent:var(--sligo-fiche-6)}
 .fiche__tete{grid-area:tete;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:14px 24px;
-  background:var(--fiche-accent);color:#fff;border-bottom:3px solid var(--fiche-ink)}
+  background:var(--fiche-accent);color:var(--sligo-white);border-bottom:3px solid var(--fiche-ink)}
 .fiche__num{font-weight:800;font-size:.95em;letter-spacing:.06em;padding:1px 11px;
   background:var(--fiche-paper);color:var(--fiche-accent);border:2px solid var(--fiche-ink)}
-.fiche__nom{margin:0;min-width:0;overflow-wrap:anywhere;font-size:1.45em;line-height:1;font-weight:800;color:#fff;letter-spacing:-.02em}
+.fiche__nom{margin:0;min-width:0;overflow-wrap:anywhere;font-size:1.45em;line-height:1;font-weight:800;color:var(--sligo-white);letter-spacing:-.02em}
 .fiche__devise{margin-left:auto;font-style:italic;font-size:.86em;opacity:.95}
 .fiche__zone{min-width:0;padding:13px 24px;overflow-wrap:anywhere;
   border-right:1.5px solid var(--fiche-ink);border-bottom:1.5px solid var(--fiche-ink)}
