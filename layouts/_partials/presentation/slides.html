@@ -72,6 +72,8 @@
     {{- end -}}
   </div>
 
+{{- else if $slide.fiche -}}
+  {{ partial "presentation/fiche.html" $slide.fiche }}
 {{- else if $slide.radial -}}
   {{- with $slidetitle }}<div class="sligo-recall">{{ . | markdownify | safeHTML }}</div>{{ end -}}
   <div class="sligo-radial{{ if $slide.radial.cycle }} sligo-radial--cycle{{ end }}" style="--sligo-radial-count: {{ len $slide.radial.items }};">

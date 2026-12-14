@@ -747,3 +747,54 @@ html:root:root:root.print-pdf .reveal .sligo-cover p { font-size: 1.1rem; }
   html:root:root:root:not(.print-pdf) .reveal .slides section.sligo-cover { display: grid; place-items: center; }
   html:root:root:root:not(.print-pdf) .reveal .slides section.sligo-slide .sligo-title { max-width: 100%; }
 }
+
+/* Fiche métier (composant « fiche », layouts/_partials/presentation/fiche.html).
+   Donnée : data/fiches/<source>.yaml du site. Couleur par fiche : classe fiche--<id>. */
+.fiche{--fiche-ink:#151d34;--fiche-accent:#164791;--fiche-paper:#fffdf8;--fiche-soft:#ece3d0;
+  box-sizing:border-box;width:min(100%,88rem);margin:0 auto;display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"tete tete tete" "role role role" "taches compet compet" "taches produit intitules" "refs refs refs";
+  border:3px solid var(--fiche-ink);border-left:12px solid var(--fiche-accent);
+  background:var(--fiche-paper);box-shadow:12px 12px 0 var(--fiche-soft);
+  font-size:clamp(19px,1vw + 10px,26px);line-height:1.35;text-align:left;color:#2b3242}
+.fiche--concevoir{--fiche-accent:#164791}
+.fiche--construire{--fiche-accent:#0d6b57}
+.fiche--verifier{--fiche-accent:#4631d4}
+.fiche--corriger{--fiche-accent:#b3261e}
+.fiche--piloter{--fiche-accent:#8a5a12}
+.fiche--accompagner{--fiche-accent:#9c1f5e}
+.fiche__tete{grid-area:tete;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:14px 24px;
+  background:var(--fiche-accent);color:#fff;border-bottom:3px solid var(--fiche-ink)}
+.fiche__num{font-weight:800;font-size:.95em;letter-spacing:.06em;padding:1px 11px;
+  background:var(--fiche-paper);color:var(--fiche-accent);border:2px solid var(--fiche-ink)}
+.fiche__nom{margin:0;min-width:0;overflow-wrap:anywhere;font-size:1.45em;line-height:1;font-weight:800;color:#fff;letter-spacing:-.02em}
+.fiche__devise{margin-left:auto;font-style:italic;font-size:.86em;opacity:.95}
+.fiche__zone{min-width:0;padding:13px 24px;overflow-wrap:anywhere;
+  border-right:1.5px solid var(--fiche-ink);border-bottom:1.5px solid var(--fiche-ink)}
+.fiche__role{grid-area:role;background:var(--fiche-soft);border-right:0}
+.fiche__role p{font-size:1.1em;margin:0}
+.fiche__taches{grid-area:taches}
+.fiche__compet{grid-area:compet;border-right:0}
+.fiche__produit{grid-area:produit}
+.fiche__intitules{grid-area:intitules;border-right:0}
+.fiche__refs{grid-area:refs;border-right:0;border-bottom:0;background:var(--fiche-soft)}
+.sligo-slide:has(.fiche){overflow-y:auto;align-items:flex-start}
+.fiche h3{margin:0 0 10px;padding:0;font-size:clamp(14px,0.5vw + 9px,17px);font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--fiche-accent)}
+.fiche p{margin:0;font-size:inherit}
+.fiche ul{margin:0;padding-left:1.15em}
+.fiche li{margin:4px 0}
+@media (max-width:900px){
+  .fiche{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"tete tete" "role role" "taches taches" "compet compet" "produit intitules" "refs refs"}
+  .fiche__produit{border-right:1.5px solid var(--fiche-ink)}
+}
+@media (max-width:620px){
+  .fiche{grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"tete" "role" "taches" "compet" "produit" "intitules" "refs";
+    box-shadow:6px 6px 0 var(--fiche-soft);font-size:17px;border-left-width:8px}
+  .fiche__zone{grid-column:1;border-right:0}
+  .fiche__devise{margin-left:0}
+  .fiche__tete{padding:12px 18px}
+  .fiche__zone{padding:11px 18px}
+}

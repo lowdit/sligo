@@ -1,0 +1,27 @@
+{{- /* Fiche métier : une entrée de la donnée `site.Data.fiches.<source>.fiches`, rendue en carte.
+     Appel depuis une diapositive : `fiche: { source: a11y-metiers, id: concevoir }`.
+     Aucun HTML dans le contenu : la donnée porte du texte brut. */ -}}
+{{- $donnees := index site.Data.fiches .source -}}
+{{- $f := dict -}}
+{{- with $donnees -}}
+  {{- range .fiches -}}{{- if eq .id $.id -}}{{- $f = . -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- with $f -}}
+<figure class="fiche fiche--{{ .id }}">
+  <header class="fiche__tete">
+    <span class="fiche__num">{{ .num }}</span>
+    <h2 class="fiche__nom">{{ .nom }}</h2>
+    <span class="fiche__devise">{{ .devise }}</span>
+  </header>
+  <div class="fiche__zone fiche__role"><h3>Rôle</h3><p>{{ .role }}</p></div>
+  <div class="fiche__zone fiche__taches"><h3>Activités recensées</h3>
+    <ul>{{ range .activites }}<li>{{ . }}</li>{{ end }}</ul>
+  </div>
+  <div class="fiche__zone fiche__compet"><h3>Compétences</h3>
+    <ul>{{ range .competences }}<li>{{ . }}</li>{{ end }}</ul>
+  </div>
+  <div class="fiche__zone fiche__produit"><h3>Produit</h3><p>{{ .produit }}</p></div>
+  <div class="fiche__zone fiche__intitules"><h3>Intitulés</h3><p>{{ .intitules }}</p></div>
+  <div class="fiche__zone fiche__refs"><h3>Cadre et référentiels</h3><p>{{ .refs }}</p></div>
+</figure>
+{{- end -}}
