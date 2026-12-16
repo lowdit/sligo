@@ -9,6 +9,9 @@
 
   :root {
   --sligo-fs-texte: clamp(1.05rem, 1.65vw, 1.55rem);
+  /* Échelle : le titre est un multiple du texte, donc il suit le texte
+     quand la taille d'écran change. Plafonné pour rester une respiration. */
+  --sligo-fs-title: clamp(1.6rem, calc(var(--sligo-fs-texte) * 2.1), 3.6rem);
     --sligo-bg: #f7f6f2;
     --sligo-ink: #151d34;
     --sligo-blue: #164791;
@@ -55,8 +58,37 @@
     margin: 0 0 clamp(1rem, 4vh, 3rem);
     text-align: center;
     width: 100ch;
+    font-size: var(--sligo-fs-title);
+    text-wrap: balance;
   }
   .sligo-title--fit { font-size: clamp(2.5rem, 7vw, 7rem); line-height: .9; }
+  /* Contenu dense : le titre recule d'un cran pour laisser la place au corps. */
+  .reveal .slides section.sligo-slide:has(.sligo-table, .sligo-text table, .sligo-cards) .sligo-title.sligo-title {
+    font-size: calc(var(--sligo-fs-title) * .8);
+  }
+
+  /* TABLEAUX — pleine largeur, lignes lisibles, jamais de fragment. */
+  .sligo-table { width: min(90vw, 120rem); max-height: 72vh; overflow: auto; text-align: left; }
+  .sligo-text:has(> table) { width: min(90vw, 120rem); max-width: none; }
+  .sligo-table table, .sligo-text table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: calc(var(--sligo-fs-texte) * .9);
+    line-height: 1.35;
+    text-align: left;
+  }
+  .sligo-table th, .sligo-table td, .sligo-text th, .sligo-text td {
+    padding: .5em .75em;
+    border-bottom: 1px solid var(--sligo-line);
+    vertical-align: top;
+    text-align: left;
+  }
+  .sligo-table th, .sligo-text th {
+    font-weight: 800;
+    color: var(--sligo-ink);
+    background: color-mix(in srgb, var(--sligo-violet) 8%, var(--sligo-bg));
+    border-bottom-color: color-mix(in srgb, var(--sligo-ink) 35%, transparent);
+  }
 
   .sligo-text {
     width: var(--sligo-text);
@@ -67,6 +99,8 @@
     font-size: var(--sligo-fs-texte);
     line-height: 1.45;
   }
+  /* Pas de mot seul en fin de paragraphe : le navigateur ajuste les dernières lignes. */
+  .sligo-text p, .sligo-card__text, .sligo-focus { text-wrap: pretty; }
   .sligo-text p { margin-block: 0.45em; line-height: inherit; }
   .sligo-text > :first-child { margin-top: 0; }
   .sligo-text > :last-child { margin-bottom: 0; }
@@ -220,8 +254,11 @@
   .sligo-stat strong { font-size: clamp(5rem, 14vw, 13rem); line-height: .8; letter-spacing: -.07em; font-weight: 850; }
   .sligo-stat span { font-size: clamp(1rem, 2vw, 1.7rem); }
   .sligo-stat small { color: var(--sligo-muted); font-size: .6em; }
-  .sligo-stats { width: min(90vw, 78rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
-  .sligo-stats .sligo-stat strong { font-size: clamp(3.5rem, 8vw, 8rem); }
+  /* Chiffres alignés : une valeur ne passe jamais à la ligne (sinon la carte
+     grandit et les autres chiffres décrochent). Taille bornée à la colonne. */
+  .sligo-stats { width: min(90vw, 78rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 2rem; }
+  .sligo-stats .sligo-stat { min-width: 0; }
+  .sligo-stats .sligo-stat strong { font-size: clamp(2.6rem, 5vw, 6rem); white-space: nowrap; }
 
   /* STATEMENT — une phrase, pas une pile de blocs. */
   .sligo-eyebrow { text-align: center; color: var(--sligo-violet); margin-bottom: 1rem; }
@@ -266,6 +303,9 @@
 
   /* CARDS — apparition successive assumée. */
   .sligo-cards { width: min(88vw, 78rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); align-items: stretch; }
+  /* Quatre cartes : grille 2 × 2. Chaque carte est plus large, donc son texte tient
+     en moins de lignes et ne sort plus de la diapositive. */
+  .sligo-cards:has(> *:nth-child(4)):not(:has(> *:nth-child(5))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sligo-card {
     position: relative;
     overflow: auto;
@@ -286,12 +326,12 @@
     margin: 0;
     padding: 0.5ch 1em;
     min-height: 6rem;
-    font-size: clamp(1.15rem, 2vw, 1.65rem);
+    font-size: calc(var(--sligo-fs-title) * .55);
     color: #151d34;
   }
   .sligo-card__text {
     padding: 0.5ch 1em 0.85em;
-    font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+    font-size: calc(var(--sligo-fs-texte) * .95);
     line-height: 1.45;
     color: #3b4454;
   }
@@ -357,11 +397,11 @@
     
   }
   .sligo-cards:has(> *:nth-child(5)) h2 {
-    font-size: clamp(1rem, 2vw, 1.8rem);
+    font-size: calc(var(--sligo-fs-title) * .48);
     padding: clamp(1rem, 1vw, 1rem);
   }
   .sligo-cards:has(> *:nth-child(5)) .sligo-card__text {
-    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-size: calc(var(--sligo-fs-texte) * .9);
     
   }
   /* CODE */

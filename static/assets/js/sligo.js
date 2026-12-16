@@ -1,7 +1,8 @@
 /* Sligo Alpha runtime: Reveal reste le moteur, Sligo ne fait que traduire quelques intentions. */
 (function () {
   function addListFragments(root) {
-    root.querySelectorAll('.sligo-auto-fragments > ul > li, .sligo-auto-fragments > ol > li, .sligo-auto-fragments table tbody > tr').forEach(function (item) {
+    // Un tableau reste un bloc : pas de fragment sur ses lignes.
+    root.querySelectorAll('.sligo-auto-fragments > ul > li, .sligo-auto-fragments > ol > li').forEach(function (item) {
       item.classList.add('fragment');
     });
   }

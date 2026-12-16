@@ -5,6 +5,18 @@
 {{- $collection := .collection -}}
 {{- $titlepart := index (split .titlepart  "|") 0 -}}
 
+{{/*
+  Détection : le texte rendu est-il un seul tableau, et rien d'autre ?
+  Alors la diapositive devient un bloc « tableau » pleine largeur.
+*/}}
+{{- $texteHTML := printf "%s" (trim (printf "%s" ($slide.texte | default "" | markdownify)) " \n\r\t") -}}
+{{- $tableSeul := and
+      (strings.HasPrefix $texteHTML "<table")
+      (strings.HasSuffix $texteHTML "</table>")
+      (eq (len (findRE "<table" $texteHTML)) 1)
+      (not $slide.image) (not $slide.svg) (not $slide.focus) (not $slide.keyboard)
+      (not $slide.fragment) (not $slide.html) -}}
+
 
 {{/*
 {{- $previous := index .slides (add $key -1) -}}
@@ -213,6 +225,10 @@
     </div>
     <div class="sligo-quiz__feedback" hidden aria-live="polite"></div>
   </div>
+
+{{- else if $tableSeul -}}
+  {{- with $slidetitle }}<h2 class="sligo-title">{{ . | safeHTML }}</h2>{{ end -}}
+  <div class="sligo-table">{{ $texteHTML | safeHTML }}</div>
 
 {{- else -}}
   {{- with $slidetitle }}{{- if not (or $slide.svg $slide.image $slide.focus) }}<h2 class="sligo-title{{ if $slide.fit }} sligo-title--fit{{ end }}">{{ . | safeHTML }}</h2>{{ end -}}{{ end -}}
