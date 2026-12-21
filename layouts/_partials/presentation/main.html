@@ -48,7 +48,12 @@
     {{- if ge (len $parts) 2 -}}{{- $startMinutes = add (mul (int (index $parts 0)) 60) (int (index $parts 1)) -}}{{- end -}}
   {{- end -}}
   {{- $deckDuree := int (.Params.duree | default 0) -}}
-  {{- $content := $slides.content | default (slice) -}}
+  {{- $content := slice -}}
+  {{- if reflect.IsSlice $slides -}}
+    {{- $content = $slides -}}
+  {{- else -}}
+    {{- $content = $slides.content | default (slice) -}}
+  {{- end -}}
   {{- $count := len $content -}}
   {{- $defaultTiming := 0 -}}
   {{- if and (gt $deckDuree 0) (gt $count 0) -}}{{- $defaultTiming = div (mul $deckDuree 60) $count -}}{{- end -}}
